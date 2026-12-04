@@ -2,9 +2,8 @@
 // decoded media time drives that same timeline, including captions and navigation.
 // The arrival takes 14 seconds on screen. The new 60 fps export already has
 // that timing; older 10-second exports retain their original slower playback.
-// While someone keeps scrolling, beat-scroll.js speeds the playing film up (setRate, owner 10-26: "I am scrolling and it
-// doesnt speed up the quote animation or the solo trailer ... I need it to smoothly scroll past it"), up to MAX_RATE.
-// Scrolling back (owner 11-20: "scrolling up on the website on laptop isnt that great"): a browser cannot play a
+// While someone keeps scrolling, beat-scroll.js speeds the playing film up (setRate, owner 10-26: […]), up to MAX_RATE.
+// Scrolling back (owner 11-20: […]): a browser cannot play a
 // video backwards, and seeking frame by frame showed 7-13 pictures a second. A film may therefore carry its own
 // frames a second time in reverse order after its end (timeline json `rewind`). A reverse segment
 // ({reverse:true,rewindStart}) is ordinary playback of that second half; only the time <-> progress mapping flips.
@@ -100,7 +99,7 @@ export function installScenePlayback({getActive,readProgress,writeProgress,setPa
    next.video.dataset.timelinePlaying='true';
    // Keep the approved 14-second arrival; decoded time keeps captions and
    // the hand-off in step with both the current and legacy movie exports.
-   baseRate=(owner.track.id==='top'&&next.end<=.25+1e-6)?next.duration/OPENING_SECONDS:1;
+   baseRate=(owner.track.id==='top'&&next.end<=.25+1e-6)?next.duration/(Number(next.video.dataset.filmDuration)||OPENING_SECONDS):1;   // 11-25: the opening plays at its own speed (was a fixed 14 s: an 8 s film ran at 0.56x)
    next.video.playbackRate=playRate(baseRate,rateBoost);
    // The opening starts as soon as the browser can play it. Scrolled chapters
    // retain their short buffering allowance before playback.
@@ -136,7 +135,9 @@ export function installScenePlayback({getActive,readProgress,writeProgress,setPa
    // Freeze old media before preparing the next segment.
    const settled=finishIntro?end-1e-6:end;
    delete segment.video.dataset.timelinePlaying;segment.video.pause();segment=null;mode='loading';writeProgress(nextOwner,settled);nextOwner.view.setPlaybackProgress?.(settled);
-   if(end<1&&!finishIntro&&!terminal)begin(nextOwner,end);else{completedOwner=finishIntro?null:nextOwner;pause();}
+   // 11-28: never run past the point the visitor scrolled to (the intro's film carries a reversed copy, so it reached its
+   // end with stopAt set, started the 'next' segment at .25 and the hero replayed itself from 0)
+   if(end<1&&!finishIntro&&!terminal&&!(stopAt!==null&&stopAt<=end+1e-4))begin(nextOwner,end);else{completedOwner=finishIntro?null:nextOwner;pause();}
    return;
   }
   const problem=segment.video.error?'Animation playback failed. Press Play to retry.':segment.video.paused?'Animation stopped. Press Play to resume.':'';

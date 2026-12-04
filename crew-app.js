@@ -1,6 +1,4 @@
-// Marvel Crew app section (owner 10-26: "replace this with another 3d animation of our mobile app we are launching
-// for the trailer"; owner 10-30: "I want it to the old version but when I scroll it shows me the 1 through 4 when I
-// scroll instead of just playing it"). One pinned screen: the phone film full-bleed, the copy and the four features on
+// Marvel Crew app section (owner 10-26: […]; owner 10-30: […]). One pinned screen: the phone film full-bleed, the copy and the four features on
 // the left. The section's scroll is cut into one stop per feature (beat-scroll-hqworld4.js chaptersFor: a forward
 // scroll glides to the next stop, scrolling on runs through them); the stop the page is at is the current feature and
 // the film plays that feature's part (its data-at to the next feature's data-at) and holds the last frame. Tapping a

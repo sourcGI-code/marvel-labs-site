@@ -124,8 +124,7 @@ export async function startReservationViewer(sec,{signal,onReady,onError}){
     for (const [s, t] of Object.entries(T)) t.show = s === size;
     renderer.shadowMap.needsUpdate=true;
     radius = size === '20' ? 13.5 : 11.5;             // the framing: the 16 ft fills the frame the way the 20 ft does
-    // 10-30 owner: "if I click to lock the trailer then I switch to view another one I want that same pov on the other
-    // trailer not to just unlock when I switch" -> the lock, the azimuth and the elevation carry over; only the first entry
+    // 10-30 owner: […] -> the lock, the azimuth and the elevation carry over; only the first entry
     // from the overview picks its angle from where the camera already is
     if (!from) { az=Math.atan2(1,-.58); el=rv?.16:.06; locked=rv?still:true; startTour(); syncLock(); }
     setRamp(0);
@@ -154,8 +153,7 @@ export async function startReservationViewer(sec,{signal,onReady,onError}){
   }
 
   // ---- pointer: click a trailer to select it; then the cursor turns the view; click locks
-  // 10-30 owner: "I want that to follow everywhere even when off the screen unless clicked off, I want it to follow even
-  // when its selecting on the trailer. They have to click when they want a solid move" -> the cursor steers from anywhere
+  // 10-30 owner: […] -> the cursor steers from anywhere
   // on the page (the rail and its cards, the masthead, the trailer itself) on every page and variant, not only variant B;
   // when the pointer leaves the window the view simply holds. A click on the stage, the trailer included, locks the view
   // where it is (the cursor no longer turns it); a click again frees it. Touch and pen still drag

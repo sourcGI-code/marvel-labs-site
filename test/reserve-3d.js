@@ -1,10 +1,8 @@
-// Reserve stage in real 3D (v3 test, Claude 10-28). Owner: "i want people to lock this onto an axis and truly see all of
-// it, also I want the full screen to be the animation so the text and if they click it locks the position"; "they just
-// need to hover over the 16ft one for it to transition". The exact film trailers (tools/export_viewer_glb.py), on the
+// Reserve stage in real 3D (v3 test, Claude 10-28). Owner: […]; […]. The exact film trailers (tools/export_viewer_glb.py), on the
 // round stage, from the fleet film's camera. Hover a trailer: it comes forward under the light and the camera flies to
 // it; then the cursor turns the view all the way round and from low to overhead; a click locks it (again to unlock).
 // The other trailer waits in a small card on the left: hovering it switches.
-// 10-29 owner: "I want the 3d trailer page to not be on the scroll down part, that should be a new page" -> reserve.html
+// 10-29 owner: […] -> reserve.html
 // (data-page="reserve"): the stage fills the left column, the size cards and checkout sit in a rail on the right; the
 // rail and the stage talk through two events on the section: 'rs:enter' (go to a size) and 'rs:size' (size shown).
 import * as THREE from 'three';
@@ -16,7 +14,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-// 10-29 owner: "the paint is super bad looking and the display of it doesnt grab me" -> trailer v2 (tools/build_trailer_v2.py,
+// 10-29 owner: […] -> trailer v2 (tools/build_trailer_v2.py,
 // one 'Marvel <finish>' material per finish) gets its look here: gloss black clearcoat paint over metallic flake, blackout
 // plate, steel, rubber, lit marker lenses; a showroom of soft light boards for the paint to mirror, an overhead light frame
 // (area light) over the chosen trailer, a polished stage floor that reflects the trailers, a little bloom on the lights,
@@ -151,7 +149,7 @@ function start(sec) {
     wood: {color: 0x8a6a48, roughness: .8, envMapIntensity: .5},
     liner: {color: 0x6f6963, roughness: .75, envMapIntensity: .5},
     rubber: {color: 0x0d0d0d, roughness: .8, envMapIntensity: .4},
-    // the film's own trailers (owner 10-29: "I want the old trailer but give it the glossy ness and shine")
+    // the film's own trailers (owner 10-29: […])
     accent: {color: 0x43d5e4, metalness: .2, roughness: .3, clearcoat: 1, clearcoatRoughness: .03, emissive: 0x43d5e4, emissiveIntensity: .22, envMapIntensity: 1},
     filmtrim: {color: 0x4a5558, metalness: .9, roughness: .3, envMapIntensity: 1.2}
   };

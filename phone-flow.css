@@ -1,0 +1,100 @@
+/* Phone page: the homepage in ordinary document flow on phones and upright tablets. It builds on the page's plain
+   layout (html[data-snapshot]); phone-flow.js puts the two films in place. Nothing here depends on that script
+   having run: without it every section still reads and scrolls, with stills where the films would be.
+   Every rule starts with html[data-flow=phone] and repeats the section's id (#top#top#top). The staged page's own
+   rules name up to two ids and load after this file; on the phone page they must never win. */
+
+/* 0. One document: no section scrolls by itself, none is pinned, nothing of the stage shows */
+html[data-flow=phone] :is(#top,#story,#inside,#sizes,#app):is(#top,#story,#inside,#sizes,#app):is(#top,#story,#inside,#sizes,#app){overflow:visible;height:auto;min-height:0;max-height:none}
+html[data-flow=phone] :is(.platform-vignette,#hero-canvas,#tour-canvas,.hero-base,.tour-progress,#field-callout){display:none}
+/* the staged page makes these two scroll inside themselves with !important; on a phone that swallows the thumb */
+html[data-flow=phone] :is(#story,#sizes,#app):is(#story,#sizes,#app):is(#story,#sizes,#app){overflow:visible!important;overscroll-behavior:auto}
+
+/* 1. Opening: headline and buttons first, the film in its own box below them */
+html[data-flow=phone] #top#top#top .hero-pin{position:relative;display:flex;flex-direction:column;height:auto;min-height:0;padding:104px 0 0;overflow:visible}
+html[data-flow=phone] #top#top#top #platform-story{position:static;inset:auto;order:1;width:auto;max-width:none;margin:0 22px;translate:none}
+html[data-flow=phone] #top#top#top #platform-tag{margin:0 0 14px;font-size:11px;line-height:1.5;letter-spacing:.16em}
+html[data-flow=phone] #top#top#top #hero-title{margin:0 0 16px;font-size:clamp(36px,10.6vw,48px);line-height:1.04;letter-spacing:-.035em}
+html[data-flow=phone] #top#top#top #hero-description{margin:0 0 18px;font-size:16px;line-height:1.5}
+html[data-flow=phone] #top#top#top .hero-ces{margin:0 0 20px;font-size:11px;line-height:1.6}
+html[data-flow=phone] #top#top#top #hero-visual{position:relative;inset:auto;order:2;width:100%;max-width:calc(70svh*4/3);height:auto;aspect-ratio:4/3;margin:8px auto 0;overflow:hidden;-webkit-mask-image:linear-gradient(#0000,#000 12%,#000 88%,#0000);mask-image:linear-gradient(#0000,#000 12%,#000 88%,#0000)}
+/* the still: the staged page places it with !important rules of its own, so these need the word too */
+html[data-flow=phone] #top#top#top #hero-visual .snapshot-hero{position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;transform:none!important;translate:none!important;-webkit-mask-image:none;mask-image:none;opacity:0;animation:flow-still 0s linear 3s forwards}
+html[data-flow=phone] #top#top#top #hero-visual .snapshot-hero img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important}
+html[data-flow=phone] #top#top#top #hero-visual :is(.arrival-poster,.opening-film,.scene-fallback){display:none!important}
+html[data-flow=phone] #top#top#top #hero-visual:is([data-film=still],[data-film=done]) .snapshot-hero{opacity:1;animation:none}
+html[data-flow=phone] #top#top#top #hero-visual[data-film=playing] .snapshot-hero{opacity:0;animation:none}
+html[data-flow=phone] #top#top#top #hero-visual .flow-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+html[data-flow=phone] #top#top#top #hero-visual:is([data-film=playing],[data-film=done]) .flow-film{opacity:1}
+@keyframes flow-still{to{opacity:1}}
+/* short screens: the two buttons end higher, clear of the analytics prompt at the bottom */
+@media (orientation:portrait) and (max-height:700px){
+html[data-flow=phone] #top#top#top .hero-pin{padding-top:84px}
+html[data-flow=phone] #top#top#top #platform-tag{margin-bottom:10px}
+html[data-flow=phone] #top#top#top #hero-title{margin-bottom:12px}
+html[data-flow=phone] #top#top#top #hero-description{margin-bottom:12px}
+html[data-flow=phone] #top#top#top .hero-ces{margin-bottom:14px}
+}
+@media (prefers-reduced-motion:reduce){html[data-flow=phone] #top#top#top #hero-visual .snapshot-hero{opacity:1;animation:none}}
+
+/* 2. More meaning to your route, sizes, app: the plain layout, with room above and below instead of a full screen each */
+html[data-flow=phone] :is(#story,#sizes,#app):is(#story,#sizes,#app):is(#story,#sizes,#app){padding-top:64px;padding-bottom:40px}
+
+/* 3. See it work: section line, film, caption, chapters; one after the other */
+html[data-flow=phone] #inside#inside#inside .tour-pin{position:relative;display:flex;flex-direction:column;gap:0;height:auto;min-height:0;padding:64px 0 40px;overflow:visible}
+html[data-flow=phone] #inside#inside#inside .tour-pin:is(::before,::after){content:none}   /* the stage's shade over the film */
+html[data-flow=phone] #inside#inside#inside .section-top{position:static;inset:auto;order:1;display:flex;justify-content:space-between;align-items:center;gap:16px;width:auto;min-height:0;margin:0 22px 16px}
+html[data-flow=phone] #inside#inside#inside .section-top .eyebrow{display:block;visibility:visible;margin:0}
+html[data-flow=phone] #inside#inside#inside .section-top .quiet-link{flex:none;max-width:none;margin:0;font-size:12px;line-height:1.5;text-align:right}
+html[data-flow=phone] #inside#inside#inside #field-status{display:none}
+html[data-flow=phone] #inside#inside#inside #tour-visual{position:relative;inset:auto;order:2;clip-path:none;width:100%;max-width:calc(80svh*16/9);height:auto;aspect-ratio:16/9;margin:0 auto;overflow:hidden;background:#000}
+html[data-flow=phone] #inside#inside#inside #tour-visual .scene-fallback{position:absolute;inset:0;display:block}
+html[data-flow=phone] #inside#inside#inside #tour-visual .scene-fallback img{display:block;width:100%;height:100%;object-fit:cover}
+html[data-flow=phone] #inside#inside#inside #tour-visual .flow-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;cursor:pointer}
+html[data-flow=phone] #inside#inside#inside .tour-copy{position:static;inset:auto;order:3;display:block;width:auto;max-width:none;margin:0 22px;padding:20px 0 0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+html[data-flow=phone] #inside#inside#inside #tour-count{font-size:12px;line-height:1.5}
+html[data-flow=phone] #inside#inside#inside #tour-kicker{display:inline;margin:0 0 0 10px;font-size:12px;line-height:1.5}
+html[data-flow=phone] #inside#inside#inside #tour-title{margin:10px 0 10px;font-size:clamp(28px,8vw,36px);line-height:1.06;letter-spacing:-.03em}
+html[data-flow=phone] #inside#inside#inside #tour-copy{display:block;margin:0;font-size:16px;line-height:1.5;color:var(--muted)}
+html[data-flow=phone] #inside#inside#inside .tour-chapters{position:static;inset:auto;order:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:auto;margin:22px 22px 0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;list-style:none}
+html[data-flow=phone] #inside#inside#inside .tour-chapters li{position:static;inset:auto;width:auto;margin:0;padding:0;translate:none;transform:none}
+html[data-flow=phone] #inside#inside#inside .tour-chapters button{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;margin:0;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--ghost);color:var(--muted);font-size:12px;line-height:1.2;letter-spacing:.02em;white-space:nowrap}
+html[data-flow=phone] #inside#inside#inside .tour-chapters li[aria-current] button{border-color:var(--accent);background:#4dd8e81f;color:var(--accent)}
+html[data-flow=phone] #inside#inside#inside .tour-pin[data-captions=stale] :is(.tour-copy,.tour-chapters){display:none}   /* captions of another cut: film only */
+html[data-flow=phone] .flow-play{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:64px;height:64px;padding:0 0 0 3px;border:1px solid rgba(255,255,255,.55);border-radius:50%;background:rgba(8,12,14,.6);color:#fff;cursor:pointer;transition:opacity .2s}
+html[data-flow=phone] #tour-visual[data-film=playing] .flow-play{opacity:0;pointer-events:none}
+html[data-flow=phone] .flow-play:focus-visible{outline:2px solid var(--accent,#4dd8e8);outline-offset:3px}
+
+/* 4. Small print stays readable on a phone, and everything tappable is thumb-sized */
+html[data-flow=phone] :is(#story,#inside,#sizes,#app):is(#story,#inside,#sizes,#app):is(#story,#inside,#sizes,#app) :is(.offer-section-top,.section-top,.crew-copy)>.eyebrow{font-size:11px;line-height:1.5}
+html[data-flow=phone] #top#top#top .hero-reservation-summary{font-size:11px;line-height:1.6;white-space:normal;text-wrap:balance}
+html[data-flow=phone] #top#top#top .offer-stage-label{display:block;max-width:100%;white-space:normal}
+html[data-flow=phone] #sizes#sizes#sizes .offer-preview-label{font-size:11px;line-height:1.5}
+html[data-flow=phone] #app#app#app .crew-planned i{font-size:11px}
+html[data-flow=phone] #app#app#app .crew-note{font-size:12px}
+html[data-flow=phone] #app#app#app .crew-phone-replay{min-height:44px;padding-inline:14px;font-size:12px;white-space:nowrap}
+html[data-flow=phone] #story#story#story .daily-assumptions a{padding:16px 0}
+html[data-flow=phone] #inside#inside#inside .section-top .quiet-link{display:inline-flex;align-items:center;min-height:44px}
+html[data-flow=phone] .site-footer .footer-meta{font-size:12px}
+html[data-flow=phone] .site-footer .footer-meta :is(span,a){font-size:12px}
+html[data-flow=phone] .site-footer .footer-meta a{grid-column:2;display:flex;align-items:center;min-height:44px}
+html[data-flow=phone] #sizes#sizes#sizes .offer-section-top{flex-wrap:wrap}
+html[data-flow=phone] #sizes#sizes#sizes .offer-preview-label{flex:none;width:auto;max-width:100%;white-space:nowrap}
+
+/* 5. The app: heading, the handset, then the six features, which switch its screen. A thumb on the handset scrolls the
+   page ("Open the app" is the hands-on version). Until the app script has started, the handset is a still picture. */
+html[data-flow=phone] #app#app#app{display:flex;flex-direction:column}
+html[data-flow=phone] #app#app#app .crew-copy{display:contents}
+html[data-flow=phone] #app#app#app .crew-copy>.eyebrow{order:1}
+html[data-flow=phone] #app#app#app #app-title{order:2}
+html[data-flow=phone] #app#app#app .crew-lead{order:3;margin-bottom:0}
+html[data-flow=phone] #app#app#app .crew-phone-stage{order:4;width:auto;height:max(380px,min(640px,76svh));min-height:0;margin:14px 0 18px}
+html[data-flow=phone] #app#app#app .crew-beats{order:5}
+html[data-flow=phone] #app#app#app .crew-copy>.offer-button{order:6;align-self:flex-start}
+html[data-flow=phone] #app#app#app .crew-note{order:7}
+html[data-flow=phone] #app#app#app .crew-phone{--phone-height:min(calc((max(380px,min(640px,76svh)) - 62px)*.952),calc((100vw - 68px)*1.904));width:calc(var(--phone-height)*960/1828);height:calc(var(--phone-height)*1920/1828)}
+html[data-flow=phone] #app#app#app[data-phone-state] .crew-static-preview{display:none}
+html[data-flow=phone] #app#app#app[data-phone-state] :is(.crew-phone-entrance,.crew-phone-still,.crew-phone-screen){display:block}
+html[data-flow=phone] #app#app#app .crew-phone-screen{pointer-events:none}
+/* sideways swipes on the See it work film change step (phone-flow.js); up and down scroll the page */
+html[data-flow=phone] #tour-visual{touch-action:pan-y}

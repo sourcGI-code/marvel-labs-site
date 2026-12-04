@@ -1,4 +1,4 @@
-@font-face{font-family:ML;src:url('assets/lato-regular.woff2') format('woff2');font-weight:400;font-display:swap}@font-face{font-family:ML;src:url('assets/lato-bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:ML;src:url('assets/lato-latin-regular.woff2') format('woff2');font-weight:400;font-display:swap}@font-face{font-family:ML;src:url('assets/lato-latin-bold.woff2') format('woff2');font-weight:700;font-display:swap}
 :root{--bg:#0a0c0d;--ink:#f2f3f2;--accent:#4dd8e8;--muted:#a4adb0;--line:#f2f3f22b;--ghost:#f2f3f209;--gutter:4.5vw;--mono:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;color-scheme:dark}
 :root[data-palette=ivory]{--bg:#ece9df;--ink:#1d352c;--accent:#356b50;--muted:#59695f;--line:#1d352c33;--ghost:#1d352c09;color-scheme:light}
 :root[data-palette=burgundy]{--bg:#291319;--ink:#f7e9dd;--accent:#ff7866;--muted:#c6aaa9;--line:#f7e9dd2e;--ghost:#f7e9dd09}

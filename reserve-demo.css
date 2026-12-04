@@ -6,7 +6,7 @@
 .rv-rail #rv-title{outline:none;scroll-margin-top:calc(var(--reserve-header-height) + 32px)}
 .rd-steps{list-style:none;display:flex;justify-content:space-between;padding:0;margin:28px 0 4px;gap:12px;border-bottom:1px solid var(--line)}
 .rd-steps li{padding:0 0 12px;font-size:11px;color:var(--muted);border-bottom:1px solid transparent;margin-bottom:-1px}
-.rd-steps li span{font:9px ui-monospace,monospace;margin-right:6px;opacity:.6}
+.rd-steps li span{font:9px ui-monospace,monospace;margin-right:6px;opacity:.75}   /* 12-02: .6 measured 3.7:1 against the page; .75 is 5.2:1 (4.5 is the readable minimum) */
 .rd-steps [aria-current]{border-color:var(--accent);color:var(--ink)}
 .rd-steps [data-done]{color:var(--accent)}
 .rv .rd-small{font-size:11px;line-height:1.65;color:var(--offer-muted,#b6bfc1);margin:14px 0 0}

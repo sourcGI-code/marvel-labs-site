@@ -174,3 +174,37 @@ body.reserve-page .rd-dialog{max-height:calc(100svh - 32px);overflow-y:auto}
 @media(pointer:coarse){
  body[data-page-flow-preview] #top .platform-pin .offer-actions a{min-height:44px;display:inline-flex;align-items:center}
 }
+
+/* 2026-12-02 short desktop windows (most laptops with the browser's bars showing): the assistant button is fixed at the
+   bottom left and sat on the App section's small note, and below 700 px on its reserve button. The note now sits
+   beside the button, and the copy column ends above the assistant button (it scrolls inside itself if the window is
+   shorter still). */
+@media (min-width:761px) and (max-height:760px){
+ body[data-stable-titles=true] #app .crew-copy{max-height:calc(100svh - 170px);padding-bottom:4px}
+ #app .crew-copy>.offer-button{float:left;margin-right:14px}
+ #app .crew-note{display:flow-root;min-height:44px;margin:0;padding-top:4px;line-height:1.5}
+ #app .crew-note a{display:block;width:fit-content;margin-left:0}
+}
+@media (min-width:761px) and (max-height:700px){
+ html body[data-page-flow-preview] #app .crew-beats button,html body[data-page-flow-preview] #app .crew-beats .crew-planned{padding-block:3px}
+ html body[data-page-flow-preview] #app .crew-beats{margin-bottom:10px}
+ html body[data-page-flow-preview] #app .crew-copy h2{margin:4px 0}
+ html body[data-stable-titles=true] #app .crew-copy{padding-top:6px}
+}
+/* 2026-12-02 same short desktop windows, See it work: the measuring table grew up over the caption's paragraph (by
+   64 px at 1366 x 657). The table is set a little tighter there; under 700 px the paragraph also steps aside while the
+   table is up. */
+@media (min-width:761px) and (max-height:699px){
+ #inside .tour-pin[data-vision=true] #tour-copy{display:none}
+}
+@media (min-width:761px) and (max-height:640px){
+ #inside .tour-pin[data-vision=true] #vision-summary{bottom:108px!important;padding-block:5px!important}
+ #inside .tour-pin[data-vision=true] .vision-table{margin:3px 0!important}
+ #inside .tour-pin[data-vision=true] .vision-table :is(th,td){padding-block:3px!important}
+}
+@media (min-width:761px) and (max-height:722px){
+ #inside .tour-pin[data-vision=true] #vision-summary{bottom:110px;padding-block:8px}
+ #inside .tour-pin[data-vision=true] #vision-summary small{max-width:none}
+ #inside .tour-pin[data-vision=true] .vision-table{margin:6px 0}
+ #inside .tour-pin[data-vision=true] .vision-table :is(th,td){padding-block:5px}
+}

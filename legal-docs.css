@@ -1,0 +1,54 @@
+/* Reservation documents: agreement, refund policy, privacy policy. Sits on top of product-pages.css. */
+.legal{max-width:880px;padding:52px 0 40px}
+.legal-company{display:none}
+.legal-head h1{margin-bottom:16px}
+.legal-head .lead{margin:0 0 28px}
+.legal-facts{display:flex;flex-wrap:wrap;gap:0;margin:0 0 28px;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.legal-facts>div{flex:1 1 200px;padding:14px 18px;border-right:1px solid var(--line)}
+.legal-facts>div:last-child{border-right:0}
+.legal-facts dt{font-size:12px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.legal-facts dd{margin:4px 0 0;color:var(--ink);font-size:16px}
+.legal-set{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none;font-size:15px}
+.legal-set a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none}
+.legal-set a:hover{border-color:var(--accent)}
+.legal-set a[aria-current=page]{border-color:var(--accent);color:var(--accent)}
+.legal-contents{margin:32px 0 0;padding:22px 26px;border:1px solid var(--line);border-radius:12px}
+.legal-contents p{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+.legal-contents ol{margin:0;padding-left:22px;columns:2;column-gap:40px}
+.legal-contents li{margin:0 0 8px;break-inside:avoid}
+.legal-body{margin:32px 0 0;padding:34px 38px 30px;background:var(--panel);border:1px solid var(--line);border-radius:12px}
+.legal-body>:first-child{margin-top:0}
+.legal-body p{max-width:none;margin:0 0 18px;color:#d6e4e8}
+.legal-body li{margin:0 0 10px;color:#d6e4e8}
+.legal-body strong{color:var(--ink)}
+.legal-body h2{font-size:26px;letter-spacing:-.02em;margin:38px 0 14px;padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:20px}
+.legal-body h2:first-child{padding-top:0;border-top:0}
+.legal-body h3{margin:26px 0 10px}
+.legal-body a{overflow-wrap:anywhere}
+.legal-also{margin:22px 0 0}
+.legal-foot{margin:36px 0 0}
+.legal-foot h2{font-size:24px;margin:0 0 10px}
+.legal-foot p{margin:0 0 12px}
+.legal-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.legal-actions .button{cursor:pointer;font:inherit;font-weight:700}
+@media(max-width:760px){
+.legal{padding-top:24px}
+.legal-facts>div{flex-basis:100%;border-right:0;border-bottom:1px solid var(--line)}
+.legal-facts>div:last-child{border-bottom:0}
+.legal-contents ol{columns:1}
+.legal-body{padding:24px 20px 20px}
+.legal-actions .button{width:100%}
+}
+/* On paper: a plain document on white with the company's name on top. */
+@media print{
+:root{color-scheme:light;--bg:#fff;--panel:#fff;--line:#999;--ink:#000;--muted:#222;--accent:#000;font-size:11pt;background:#fff}
+.product-header,.skip-link,.legal-set,.legal-contents,.legal-actions,.legal-also,.product-footer nav,.legal-head .eyebrow{display:none}
+main{padding:0;max-width:none}
+.legal{padding:0;max-width:none}
+.legal-company{display:block;margin:0 0 18pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#000}
+.legal-head h1{font-size:26pt}
+.legal-body{margin-top:14pt;padding:0;border:0}
+.legal-body p,.legal-body li{color:#000}
+.legal-body h2{break-after:avoid}
+a{color:#000}
+}

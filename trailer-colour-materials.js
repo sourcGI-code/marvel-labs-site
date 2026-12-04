@@ -13,7 +13,7 @@ export const FINISHES = Object.freeze({
 });
 export function readSelection(search='') {
   const p=new URLSearchParams(search), pick=(key,values,fallback)=>Object.hasOwn(values,p.get(key))?p.get(key):fallback;
-  return {colour:pick('colour',COLOURS,'black'),finish:pick('finish',FINISHES,'matte'),decal:pick('decal',{grey:1,green:1},'grey'),size:p.get('size')==='16'?'16':'20'};
+  return {colour:pick('colour',COLOURS,'black'),finish:pick('finish',FINISHES,'gloss'),decal:pick('decal',{grey:1,green:1},'grey'),size:p.get('size')==='16'?'16':'20'};
 }
 export function materialRole(materialName='',meshName='',authoredRole='') {
   if(['body','decal','stripe','hardware','rubber','lamp','interior'].includes(authoredRole))return authoredRole;

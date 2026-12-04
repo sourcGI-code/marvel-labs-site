@@ -61,7 +61,10 @@ test('the film runs job first: drive, unload, measure, RTK, quote, mow, then gra
  // "The measure trailer part is super long"; "just fix the videos" (the film ends on the drop-off confirmation)
  for(const data of [desktop,mobile]){
   const how=data.howItWorks,last=data.frames-1;
-  assert.equal(how.order,'job-first');assert.equal(how.trim.id,'aerial-5s-3s-end-on-dropoff');assert.equal(data.frames,how.trim.frames);
+  assert.equal(how.order,'job-first');assert.match(how.trim.id,/^tune-\d{6}$/);assert.equal(data.frames,how.trim.frames);
+  // the film is built from one row per video (speed, start, end, take): the rows follow each other and fill the film
+  const videos=how.trim.videos,video=id=>videos.find(v=>v.id===id).film;
+  assert.equal(videos[0].film[0],0);assert.equal(videos.at(-1).film[1],data.frames);for(let i=1;i<videos.length;i++)assert.equal(videos[i].film[0],videos[i-1].film[1],videos[i].id);
   assert.equal(how.field[0],0);assert.equal(how.operator[0],how.field[1]+1);assert.equal(how.delivery[0],how.operator[1]+1);assert.equal(how.delivery[1],last);
   assert.equal(how.fieldLeadFrames,0);assert.deepEqual(how.deliveryShots.map(s=>s[0]),['A','B1','B2','B3']);assert.equal(how.deliveryShots.at(-1)[2],last);
   assert.deepEqual(how.cutShots,['C']);assert.equal(data.rewind.frames,data.frames);assert(Math.abs(data.rewind.start-data.frames/30)<1e-3);
@@ -74,11 +77,14 @@ test('the film runs job first: drive, unload, measure, RTK, quote, mow, then gra
   for(let i=1;i<data.samples.length;i++)assert(Math.abs(data.samples[i].p*last-3*i)<.5,'samples stay on every third frame');
   assert.equal(data.stills[0].start,0);for(let i=1;i<data.stills.length;i++)assert(data.stills[i].start>data.stills[i-1].start);
   assert(data.stills.every((s,i)=>s.file.endsWith(`-step-${i}.webp`)&&s.p<=1),'step-0 is the first picture of the film');
-  // the aerial is short: 5 s carry the whole Measure progression (classify -> measured) and 3 s carry RTK (localize)
+  // the aerial plays backwards so the mower rolls forwards; its two videos (Measure, then GPS) can be any length: Measure's
+  // whole progression (classify -> measured) stays inside the first, RTK (localize) inside the second
   const aerial=data.samples.map((s,i)=>({f:3*i,w:s.workflowP})).filter(x=>x.w>=.16&&x.w<.46);
   const measure=aerial.filter(x=>x.w<.34),rtk=aerial.filter(x=>x.w>=.34);
-  assert(measure.at(-1).f-measure[0].f<=150&&rtk.at(-1).f-rtk[0].f<=95,`Measure ${measure[0].f}-${measure.at(-1).f}, RTK ${rtk[0].f}-${rtk.at(-1).f}`);
-  assert(measure.at(-1).w>.33&&rtk.at(-1).w>.45,'each part still runs its whole progression');
+  const [m0,m1]=video('measure'),[g0,g1]=video('gps');assert.equal(g0,m1);
+  assert(measure[0].f>=m0&&measure.at(-1).f<m1+3&&rtk[0].f>=g0-3&&rtk.at(-1).f<g1,`Measure ${measure[0].f}-${measure.at(-1).f} in ${m0}-${m1}, RTK ${rtk[0].f}-${rtk.at(-1).f} in ${g0}-${g1}`);
+  // up to the last sample of its video (samples sit on every third frame)
+  assert(measure.at(-1).w>.16+.18*(1-4/(m1-m0))-.005&&rtk.at(-1).w>.34+.12*(1-4/(g1-g0))-.005,`each part still runs its whole progression: ${measure.at(-1).w}, ${rtk.at(-1).w}`);
  }
 });
 
@@ -89,7 +95,8 @@ test('the track covers the kept aerial and nothing else',()=>{
  const runs=[];let n=0;
  for(const [fa,fb] of desktop.howItWorks.trim.keep){const run=runs.at(-1);if(run&&run.film===fa)run.end=n+fb-fa-1,run.film=fb;else runs.push({start:n,end:n+fb-fa-1,film:fb});n+=fb-fa;}
  for(const s of track.segments)assert(runs.some(r=>s.start>=r.start&&s.end<=r.end),`segment ${s.start}-${s.end} crosses a cut`);
- assert.equal(track.segments[0].start,615);assert.equal(track.segments.at(-1).end,841);
+ const aerialVideo=id=>desktop.howItWorks.trim.videos.find(v=>v.id===id).film;                  // one stretch of outlines per drone video
+ assert.equal(track.segments.length,2);assert.equal(track.segments[0].start,aerialVideo('measure')[0]);assert.equal(track.segments.at(-1).end,aerialVideo('gps')[1]-1);
  let previous=null;
  track.segments.forEach((segment,index)=>{
   if(previous!==null)assert(segment.start>previous);previous=segment.end;
@@ -121,6 +128,11 @@ test('every followed thing has its boxes, and the camera path is smooth inside a
   const nearest=segment.frames.reduce((best,f)=>Math.abs(f-track.reference)<Math.abs(best-track.reference)?f:best);
   assert(Math.abs(nearest-track.reference)<=1);
   const [x,y]=apply(segment.H[segment.frames.indexOf(nearest)],800,450);assert(Math.hypot(x-800,y-450)<3,`reference moved ${Math.hypot(x-800,y-450).toFixed(2)} px`);
+ }else if(track.reference>track.segments.at(-1).end){
+  // 2026-12-02 re-cut: the take runs backwards and stops just short of its reference frame, so the reference is the frame after
+  // the track; the last tracked frame is then all but the identity.
+  const last=track.segments.at(-1);assert.equal(track.reference,last.end+1);
+  const [x,y]=apply(last.H.at(-1),800,450);assert(Math.hypot(x-800,y-450)<3,`last tracked frame is ${Math.hypot(x-800,y-450).toFixed(2)} px from the reference`);
  }else assert(track.reference<track.segments[0].start&&track.segments[0].start-track.reference<120);
 });
 

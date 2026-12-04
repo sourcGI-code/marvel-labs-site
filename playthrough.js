@@ -1,4 +1,4 @@
-// Start a film only when the rest of it can download faster than it plays (owner 10-24: "jittery and not smooth" on a
+// Start a film only when the rest of it can download faster than it plays (owner 10-24: […] on a
 // first visit: the 9 Mbps arrival film stalled every half second on a 6 Mbps line, the decoder waiting for data).
 // Download speed is measured as media seconds buffered per wall second since the film could first decode. The film starts as soon as
 //   the browser has the whole remaining stretch, or

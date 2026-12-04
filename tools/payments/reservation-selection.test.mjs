@@ -55,7 +55,7 @@ for (const size of ['16', '20']) for (const plan of ['buy', 'lease']) {
     f.submit();
     const order = f.form.querySelector('[data-order]').textContent;
     assert.ok(order.includes(`${size} ft`));
-    assert.ok(order.includes(plan === 'buy' ? 'Buy · 75%' : '$0 lease · 25%'));
+    assert.ok(order.includes(plan === 'buy' ? `Buy ${size === '16' ? '$44,999' : '$49,999'} · 75%` : '$0 lease · 25%'));   // the review step names the trailer price beside the plan (outside audit, 2026-12-02)
     if(plan==='lease')assert.doesNotMatch(order,/month/i);
     f.dom.window.close();
   });

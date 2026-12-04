@@ -98,7 +98,7 @@ export function createOpeningFilm(host,{reduced,onChange,enabled=true}){
    try{await video.play();if(current!==generation||request!==playRequest)return false;playing=true;notify();return true;}catch{if(request===playRequest)playing=false;return false;}
   },
   pause(){playRequest++;playing=false;video.pause();},
-  // 11-24 owner (Clarity): "people just scroll and the screen stays the same". When the phone will not play the film
+  // 11-24 owner (Clarity): […]. When the phone will not play the film
   // (iPhone Low Power Mode, Data Saver, a slow first load) the poster used to stay for the whole intro. Now the poster
   // steps through one still per second of the film, in step with the scroll, until the video can present frames.
   ladder(progress){

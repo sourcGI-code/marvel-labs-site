@@ -1,0 +1,217 @@
+/* 11-27 owner: […] takes the place of the second MARVEL LABS logo (the films no longer
+   carry that logo and the parked rig is centred), and the reserve button with everything else sits at the bottom of the
+   screen. Desktop / landscape, during the opening film only; the 16 ft chapter keeps its copy on the left. Phones keep
+   the earlier layout and intro. */
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .platform-vignette{
+  background:
+   radial-gradient(ellipse 46% 24% at 50% 27%,rgba(3,4,5,.5),rgba(3,4,5,0) 72%),
+   linear-gradient(180deg,rgba(6,8,9,.5) 0,rgba(6,8,9,0) 15%,rgba(6,8,9,0) 64%,rgba(6,8,9,.62) 78%,rgba(6,8,9,.9) 91%,rgba(6,8,9,.95) 100%);
+ }
+ /* 11-28 owner: […].
+    Live site's own fonts, sizes, square button and left alignment. Only change: the new film's rig fills the middle of the
+    screen, so the paragraph, buttons and availability line sit at the bottom, under the rig, instead of over it. */
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #platform-story{position:absolute;inset:0;width:auto;height:auto;max-width:none;margin:0;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:max(104px,15.5vh) var(--gutter) var(--launch-bottom,24px);pointer-events:none}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #platform-story>*{pointer-events:auto}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #hero-description{margin-top:auto}
+ /* 11-28 owner: […] - live fonts and square buttons, centred */
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #platform-story{align-items:center;text-align:center}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening :is(#platform-tag,#hero-title,#hero-description,.offer-stage-label){text-align:center;margin-left:auto;margin-right:auto}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions{justify-content:center}
+ /* 11-28 owner: widen the paragraph; availability line under the headline; the line above the headline 2x bigger */
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #hero-description{max-width:min(460px,100%)}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #platform-tag{order:-3}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #hero-title{order:-2}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-stage-label{order:-1;max-width:none;margin-top:clamp(14px,2vh,22px)}
+ /* the headline waits for the camera to reach the parked rig, then lights up left to right like the logo did */
+ /* 11-27 owner: the description, buttons and availability line show at the same time as the headline (the bottom row too) */
+ .arrival-headline-wait [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening :is(#platform-tag,#hero-title,#hero-description,.offer-actions,.offer-stage-label,.hero-base){
+  opacity:0;visibility:hidden;
+ }
+ .arrival-headline-sweep [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening :is(#hero-description,.offer-actions,.offer-stage-label,.hero-base){
+  animation:launch-bottom-in 1.1s .15s cubic-bezier(.2,.7,.2,1) both;
+ }
+ .arrival-headline-sweep [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #hero-title{
+  -webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);
+  -webkit-mask-size:250% 100%;mask-size:250% 100%;
+  animation:launch-headline-sweep 1.5s cubic-bezier(.3,.55,.25,1) both!important;   /* 11-28 owner: no glow box behind the headline */   /* titles are otherwise animation:none!important (data-stable-titles) */
+ }
+ .arrival-headline-sweep [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #platform-tag{
+  animation:launch-tag-in .9s .55s cubic-bezier(.2,.7,.2,1) both;
+ }
+ /* the 16 ft chapter brings its copy in on the left as the film moves on */
+ [data-page-flow-preview][data-experience=official] #top .platform-pin:not(.is-opening) #platform-story{
+  animation:launch-copy-in-b .7s cubic-bezier(.2,.7,.2,1) both;
+ }
+}
+@keyframes launch-headline-sweep{from{-webkit-mask-position:100% 0;mask-position:100% 0}to{-webkit-mask-position:0 0;mask-position:0 0}}
+@keyframes launch-headline-glow{0%{filter:brightness(1.9) drop-shadow(0 0 0 #0000)}35%{filter:brightness(1.45) drop-shadow(0 0 24px #a0ebf566)}100%{filter:brightness(1) drop-shadow(0 0 0 #0000)}}
+@keyframes launch-bottom-in{from{opacity:0;translate:0 12px}to{opacity:1;translate:0 0}}
+@keyframes launch-tag-in{from{opacity:0;letter-spacing:.6em}to{opacity:1}}
+@keyframes launch-copy-in-a{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@keyframes launch-copy-in-b{from{opacity:0;translate:0 10px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion:reduce){
+ [data-experience=official] .platform-pin #platform-story,[data-experience=official] .platform-pin #platform-story *{animation:none!important}
+}
+/* 11-25: the intro's text and menu fade in after the first 2 seconds of the film (arrival-reveal.js) */
+.arrival-fading [data-experience=official] :is(.masthead,#mobile-menu,#platform-story,.hero-base,#local-page-editor-link){transition:opacity .9s cubic-bezier(.2,.7,.2,1),translate .9s cubic-bezier(.2,.7,.2,1)!important}
+/* 11-27: the hero is the intro alone (scrolling down goes to the next section), so no "01 / 02" chapter counter */
+[data-experience=official] #top .hero-base .chapter-meter{visibility:hidden}
+/* 11-27 owner: […]. During the intro the header bar was a
+   lighter slate band (#0a0e10) over the film's near-black, and the top/bottom shading used the same grey, which lifted the
+   black. Now the header has no band (a soft black fade keeps the menu readable) and the shading only darkens. */
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official][data-active-scene=top]>.masthead,
+ [data-page-flow-preview][data-experience=official][data-active-scene=top] .masthead{
+  background:linear-gradient(180deg,rgba(0,0,0,.7) 0,rgba(0,0,0,.38) 62%,rgba(0,0,0,0) 100%)!important;border-bottom-color:transparent!important;box-shadow:none!important;
+ }
+ [data-page-flow-preview][data-experience=official] .masthead{transition:background-color .45s ease}
+ body[data-page-flow-preview][data-experience=official] #top{background-color:#000!important}
+ /* on screens taller than the film (e.g. 1174x1052) the whole film frame shows with black above/below it: feather its top and
+    bottom edges into that black so there is no line. Where the film overfills the screen these edges are off-screen. */
+ [data-page-flow-preview][data-experience=official] #top #hero-visual :is(video,picture img){
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+ }   /* any edge the film doesn't cover is the film's black, not slate */
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .platform-vignette{
+  background:
+   linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,0) 15%,rgba(0,0,0,0) 64%,rgba(0,0,0,.62) 78%,rgba(0,0,0,.9) 91%,rgba(0,0,0,.95) 100%);
+ }
+}
+
+/* 11-28 owner: […] (arrival-reveal.js): going
+   back before a reveal point fades the text out (the first-load hidden state has no transition) */
+.arrival-quiet.arrival-hiding [data-experience=official] :is(.masthead,#mobile-menu,#platform-story,.hero-base,#capacity-labels,#capacity-summary,#platform-status,#local-page-editor-link){
+ transition:opacity .6s ease,translate .6s ease,visibility 0s linear .6s!important}
+.arrival-headline-wait.arrival-hiding [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening :is(#platform-tag,#hero-title,#hero-description,.offer-actions,.offer-stage-label,.hero-base){
+ transition:opacity .6s ease,visibility 0s linear .6s!important}
+
+/* 11-28 owner on :8777: […] (the paragraph and the two buttons) */
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #platform-story{padding-bottom:calc(var(--launch-bottom,24px) + 8vh)}
+}
+
+
+/* 11-28 owner on :8777: availability line above the headline, the paragraph right under the headline, buttons stay at the bottom */
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-stage-label{order:-4!important;margin:0 auto clamp(12px,1.8vh,20px)!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #hero-title{order:-3!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #hero-description{order:-2!important;margin-top:clamp(14px,2vh,22px)!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions{margin-top:auto!important}
+}
+
+/* 11-28 owner: […] - one line above the buttons (CES directory
+   11-25: Marvel Labs, Inc., Booth 14927, LVCC North Hall; CES 2027 is Jan 6-9, Las Vegas). Appears with the rest. */
+#top .hero-ces{margin:14px 0 0;font:400 10px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;color:#c9d0d2;text-align:left}
+#top .hero-ces span{color:var(--accent,#45d4e6)}
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .hero-ces{order:0;margin-top:auto!important;margin-bottom:clamp(14px,2vh,22px);font-size:12px;letter-spacing:.14em;text-align:center}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions{margin-top:0!important}
+ .arrival-headline-wait [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .hero-ces{opacity:0;visibility:hidden}
+ .arrival-headline-sweep [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .hero-ces{animation:launch-bottom-in 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+}
+
+/* 11-28 owner: […] - the live order:
+   top line, headline, paragraph, buttons, availability line. Centred and split around the rig so nothing covers it:
+   the first three above the trailer, the buttons and the availability line below it (CES line just above the buttons). */
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #platform-tag{order:-5!important;margin:0 auto clamp(12px,1.8vh,20px)!important;text-align:center}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #hero-title{order:-4!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #hero-description{order:-3!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .hero-ces{order:0!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions{order:1!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-stage-label{order:2!important;margin:clamp(12px,1.8vh,18px) auto 0!important}
+}
+
+/* 11-28 owner: […], […],
+   […] */
+[data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #platform-tag{display:none!important}
+.ces-banner{display:none}
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official][data-active-scene=top] .masthead .ces-banner{display:block;position:absolute;left:0;right:0;top:100%;margin:0;padding:8px var(--gutter,24px);
+  text-align:center;font:400 clamp(15px,1.25vw,18px)/1.35 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em;text-transform:uppercase;color:#d9e0e2;white-space:nowrap;   /* 11-28 owner: 'make the ces thing bigger, maybe 1.5 or 2x' (was 12px) */
+  background:rgba(69,212,230,.09);border-top:1px solid rgba(69,212,230,.28);border-bottom:1px solid rgba(69,212,230,.28)}
+ .ces-banner span{color:var(--accent,#45d4e6)}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .hero-ces{display:none!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #platform-story{padding-top:calc(max(104px,15.5vh) + 30px)!important;padding-bottom:calc(var(--launch-bottom,24px) + 11vh)!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions{gap:34px!important;margin-top:auto!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions .offer-button{font-size:20px!important;min-height:60px!important;padding:0 30px!important;gap:22px}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions .offer-text-link{font-size:19px!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-stage-label{font-size:14px!important;letter-spacing:.14em!important;color:#e6ebec!important;margin-top:clamp(16px,2.2vh,22px)!important}
+}
+
+/* 11-28 owner: […] - menu links a step up (14 -> 17 px),
+   CES banner at 1.5x (18 px) so the two sit in proportion */
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official] .masthead .desktop-nav a{font-size:17px!important}
+}
+
+/* 11-28 owner: […] (his window is portrait): the same wait-then-reveal on every screen shape */
+.arrival-headline-wait [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening :is(#platform-tag,#hero-title,#hero-description,.offer-actions,.offer-stage-label,.hero-ces,.hero-base){opacity:0;visibility:hidden}
+.arrival-headline-sweep [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening :is(#hero-description,.offer-actions,.offer-stage-label,.hero-ces,.hero-base){animation:launch-bottom-in 1.1s .15s cubic-bezier(.2,.7,.2,1) both}
+.arrival-headline-sweep [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening #hero-title{-webkit-mask-image:linear-gradient(90deg,#000 40%,transparent 60%);mask-image:linear-gradient(90deg,#000 40%,transparent 60%);-webkit-mask-size:250% 100%;mask-size:250% 100%;animation:launch-headline-sweep 1.5s cubic-bezier(.3,.55,.25,1) both!important}
+
+/* 11-30 owner: […]. Wide screens only: tall windows and phones already have the words above the film.
+   The buttons and the availability line follow the paragraph instead of sitting at the foot of the screen, and the film
+   (with its poster frame) is set 19% of the window height lower, so the parked truck and trailer stand at the bottom.
+   Version before this: /scratch/marvel-real-trailer-20261129/launch-intro-live.before-swap-20261130.css */
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions{margin-top:clamp(20px,3vh,34px)!important}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin :is(.opening-film,.arrival-poster img,.scene-fallback img){translate:0 19vh!important}
+ /* the dark fade that sat behind the buttons at the foot of the screen would now lie over the truck and trailer
+    ("now the trailer is dark"): a light shade behind the words at the top instead, nothing over the rig */
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .platform-vignette{
+  background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.2) 14%,rgba(0,0,0,.2) 46%,rgba(0,0,0,0) 57%,rgba(0,0,0,0) 95%,rgba(0,0,0,.35) 100%)!important;
+ }
+}
+
+/* 12-01 owner: […]. Wide screens only (phones and tall windows already run the film edge to edge).
+   The film is drawn larger so the parked rig spans about 89% of the window width (it was about 70%), and it stands on a
+   floor line 8% up from the bottom of the window (it was 12.5%). On short windows the rig is held to the height left
+   under the words, so it never runs into the availability line, and it is never smaller than it was before.
+   --intro-words is where the availability line ends: if the words block gets taller or shorter, change that sum.
+   Film facts used: parked rig = 78.7% of --true-native-width wide; roof 4.51% above and wheels 11.52% below film centre.
+   Version before this: /scratch/marvel-real-trailer-20261129/launch-intro-live.before-bigger-20261201.css */
+@media (min-width:761px) and (orientation:landscape){
+ [data-page-flow-preview][data-experience=official] #top .platform-pin{
+  --intro-foot:clamp(44px,8svh,130px);
+  --intro-words:calc(max(104px,15.5svh) + 30px + min(331px,142px + 19.7svh));
+  --intro-room:calc(100svh - var(--intro-foot) - var(--intro-words) - clamp(16px,3.5svh,40px));
+  --intro-film:max(min(100vw,160svh),min(113.1vw,2880px,var(--intro-room)*6.238));   /* 2880px: past that the film would be stretched too far to stay sharp */
+  --intro-roof:calc(100svh - var(--intro-foot) - var(--intro-film)*.1603);
+ }
+ [data-page-flow-preview][data-experience=official] #top .platform-pin #hero-visual{--true-native-width:var(--intro-film)}
+ [data-page-flow-preview][data-experience=official] #top .platform-pin :is(.opening-film,.arrival-poster img,.scene-fallback img){translate:0 calc(50svh - var(--intro-foot) - var(--intro-film)*.1152)!important}
+ /* the light shade behind the words ends above the roof of the trailer, wherever the roof now is */
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .platform-vignette{
+  background:linear-gradient(180deg,rgba(0,0,0,.5) 0,rgba(0,0,0,.2) 14%,rgba(0,0,0,.2) min(var(--intro-words) - 40px,var(--intro-roof) - 70px),rgba(0,0,0,0) var(--intro-roof),rgba(0,0,0,0) 95%,rgba(0,0,0,.35) 100%)!important;
+ }
+}
+
+/* 11-30 owner, to pull visitors to the Reserve button: […]. The intro's Reserve button breathes: every 1.7 s it grows a little and fills with the accent
+   colour (dark label), then settles back to its outline. It holds still while the visitor is on it (hover, keyboard
+   focus) and while its preview is showing (ihp-hover); no motion with […]. Phones too. */
+@keyframes reserve-beat{0%,18%,100%{scale:1;background-color:transparent;box-shadow:0 0 0 0 rgba(77,216,232,0)}48%,62%{scale:1.075;background-color:var(--accent,#4dd8e8);box-shadow:0 0 28px 3px rgba(77,216,232,.45)}}
+@keyframes reserve-beat-ink{0%,18%,100%{color:var(--ink,#f2f3f2)}48%,62%{color:var(--bg,#0a0c0d);text-shadow:none}}   /* no dark text shadow on the cyan fill: it smeared the label */
+@keyframes reserve-beat-arrow{0%,18%,100%{filter:none}48%,62%{filter:brightness(0)}}   /* the arrow's colour is fixed elsewhere with !important, which an animation cannot override: darken it with a filter instead */
+/* 12-01 owner: […] -> four beats, then the button rests as its
+   outline. The beats start once the words have appeared (the two html classes below are what hide them until the hit),
+   0.9 s after, so all are seen. Under the mouse the beat pauses and picks up where it was; it never starts over.
+   12-02 owner: […] -> three beats (was four). */
+html:not(.arrival-quiet):not(.arrival-headline-wait) [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions .offer-button{animation:reserve-beat 1.7s ease-in-out .9s 3,reserve-beat-ink 1.7s ease-in-out .9s 3!important;transform-origin:50% 50%}   /* !important: the intro switches every animation in its text block off */
+html:not(.arrival-quiet):not(.arrival-headline-wait) [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions .offer-button span{animation:reserve-beat-arrow 1.7s ease-in-out .9s 3!important}
+[data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions .offer-button:is(:hover,:focus-visible,.ihp-hover),
+[data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions .offer-button:is(:hover,:focus-visible,.ihp-hover) span{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions .offer-button,
+ [data-page-flow-preview][data-experience=official] #top .platform-pin.is-opening .offer-actions .offer-button span{animation:none}
+}
+
+/* 11-30 owner: […] -> the preview cards (intro-hover-preview.js) are no longer loaded.
+   That script's stylesheet also carried one fix that is still needed, so it lives here now: under the mouse the Reserve
+   button is meant to fill with the accent colour and take a dark label (site-main.css), but inside the intro a more
+   specific rule keeps it see-through, so only the label changed: dark on dark, unreadable. Fill restored; the arrow is
+   darkened with a filter because its colour is fixed elsewhere. */
+@media (hover:hover) and (pointer:fine){
+ #top .platform-pin #platform-story .offer-actions .offer-button:is(:hover,:focus-visible){background:var(--accent,#4dd8e8)!important;border-color:var(--accent,#4dd8e8);color:var(--bg,#0a0c0d)!important;text-shadow:none!important}
+ #top .platform-pin #platform-story .offer-actions .offer-button:is(:hover,:focus-visible) span{filter:brightness(0)!important}
+}

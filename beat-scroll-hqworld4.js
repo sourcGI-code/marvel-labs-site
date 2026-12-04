@@ -29,14 +29,12 @@ export function installBeatScroll({stage,tracks,playback,getActive,readProgress}
  const sections=()=>[...document.querySelectorAll('main > section')];
  const maxScroll=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
  function tourStarts(){
-  // The tour as three things (owner 10-24: "I want the understand the job to be one scroll so it shows the entire
-  // workflow from equipment to work all in one scroll"): the arrival at the job, the whole workflow (equipment,
+  // The tour as three things (owner 10-24: […]): the arrival at the job, the whole workflow (equipment,
   // vision, RTK, quote, work) and the operator story (grass in, product out, imagine). The fractions are where the
   // captions switch on the installed films: the desktop film (2302 frames, operator in the second half) and the
   // phone film (1381 frames, no operator, so its workflow runs to the end).
   // How it works (owner 10-26): grass in + product out / the drop-off / the drive to the next job / the whole workflow.
-  // Owner 10-28: "once I scroll one time on that entire section it should just play all the way from grass in to work
-  // automatically" - How it works is one chapter, grass in through work.
+  // Owner 10-28: […] - How it works is one chapter, grass in through work.
   if(body.dataset.fieldLeadFrames)return [0];
   if(body.dataset.operatorSequence==='true')return [0,.185,.73];
   if(body.dataset.neighborhood!=='true')return [0,.097];
@@ -47,7 +45,7 @@ export function installBeatScroll({stage,tracks,playback,getActive,readProgress}
   const id=section.id;
   if(id==='top')return [{start:0,end:.25,film:true},{start:.25,end:DELIVERY_END,film:true}];
   if(id==='inside'){const s=tourStarts();return s.map((p,i)=>({start:p,end:i+1<s.length?s[i+1]:1,film:true}));}
-  // 10-30 owner: "when I scroll it shows me the 1 through 4 ... instead of just playing it": the Marvel Crew section has one
+  // 10-30 owner: […]: the Marvel Crew section has one
   // stop per feature; a forward scroll glides to the next stop and crew-app.js plays that feature's part of the film.
   if(id==='app'){const n=section.querySelectorAll('.crew-beats li').length||1,stops=[...Array(n)].map((_,i)=>.15+i*.85/n);return stops.map((p,i)=>({start:p,end:i+1<n?stops[i+1]:1,film:false}));}
   const d=displays.find(x=>x.section===id);
@@ -224,7 +222,7 @@ export function installBeatScroll({stage,tracks,playback,getActive,readProgress}
  function rateStep(now){
   const dt=Math.min(.05,Math.max(.001,(now-rateWall)/1000));rateWall=now;
   const c=playing||entering||(autoplaying()?current():null),on=scrolling(now)&&!!c;
-  // 10-28 owner: "scrolling faster doesnt seem to work" (a steady scroll gave 1.25x on the arrival, 1.7x in How it works):
+  // 10-28 owner: […] (a steady scroll gave 1.25x on the arrival, 1.7x in How it works):
   // while they scroll the film runs at least RATE_SCROLLING, faster for a faster scroll (RATE_GAIN), up to MAX_RATE.
   // v3 (10-28): How it works is a 3840x2400 60 fps film; Chrome decodes it at ~2.3x at most (measured), so cap it there.
   const target=Math.min(on?Math.max(RATE_SCROLLING,RATE_GAIN*inputSpeed(now)/nativeSpeed(c)):1,c?.section?.id==='inside'?2.3:99);

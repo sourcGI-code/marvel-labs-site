@@ -35,6 +35,7 @@ pages = set()
 pending = ['analytics-privacy.html', 'index.html', '404.html', 'crew-chat.html', 'privacy.html', 'terms.html', 'reservation-agreement.html', 'reservation-refunds.html',
            'faq.html', 'overview.html',   # removed 2026-11-18; kept as redirects to the homepage
            'trailer-16.html', 'trailer-20.html',   # 2026-11-20: redirects to reserve.html?size=
+           'trailer-colours.html',                 # 2026-12-02: redirect to reserve.html (jet black is the one finish offered)
            'credits.html']                # its link left the contact page 2026-11-18; one model is CC BY 4.0, so the page stays published
 pending += [urlsplit(node.text).path.lstrip('/') or 'index.html' for node in ET.fromstring(read('sitemap.xml')).iter() if node.tag.endswith('loc')]
 while pending:
@@ -79,6 +80,8 @@ for name in sorted(tracked):
     if parts[0] in source_only or parts[0].startswith('yesterday'):
         continue
     if len(parts) == 1 and name.endswith('.html') and name not in pages:
+        continue
+    if parts[0] == 'marvel' and name != 'marvel/index.html':   # 2026-12-02: the earlier company mini-site is retired; its address still forwards to About
         continue
     if name.endswith('.mp4') and not (name.startswith('crew/') or any(name.startswith(base) for base in movie_roots)):
         continue

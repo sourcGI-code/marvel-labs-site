@@ -5,7 +5,7 @@ installDeferredSectionImages();
 // Keep the interactive entry points out of that mode: no hidden scenes,
 // huge scroll spacers, video autoplay or blank embedded-app loading state.
 if (!document.documentElement.hasAttribute('data-snapshot')) {
-  import('./atlas-hqworld4.js?v=publish-20261125').then(() => {
+  import('./atlas-hqworld4.js?v=autoplay-20261203a').then(() => {
     // The initial scene and its scroll position are set before revealing content.
     requestAnimationFrame(() => { delete document.documentElement.dataset.siteLoading; });
   }).catch(error => {
@@ -26,7 +26,14 @@ if (!document.documentElement.hasAttribute('data-snapshot')) {
   import('./crew-page-chat.js?v=analytics-20261119').catch(console.warn);
   import('./editor-runtime.js?v=workday-hd-20261122').catch(console.warn);
 } else {
-  document.querySelectorAll('img').forEach(img => img.loading = 'eager');
+  // Phone page: the same ordinary document, with the films in place and the app demo and assistant working.
+  const phonePage = document.documentElement.dataset.flow === 'phone';
+  if (phonePage) {
+    import('./phone-flow.js?v=flow-20261203a').catch(error => console.warn('Showing the films as stills.', error));
+    import('./crew-app-interactive.js?v=phone-playback-20261109').catch(console.warn);
+    import('./crew-page-chat.js?v=analytics-20261119').catch(console.warn);
+    import('./editor-runtime.js?v=workday-hd-20261122').catch(console.warn);
+  } else document.querySelectorAll('img').forEach(img => img.loading = 'eager');
   const menu = document.querySelector('#mobile-menu');
   const menuButton = document.querySelector('.menu-button');
   menuButton?.addEventListener('click', () => {
@@ -37,7 +44,9 @@ if (!document.documentElement.hasAttribute('data-snapshot')) {
     menu.hidden = true;
     menuButton.setAttribute('aria-expanded', 'false');
   }));
-  // These are feature descriptions in a snapshot, rather than app controls.
-  document.querySelectorAll('.crew-beats button').forEach(button => button.tabIndex = -1);
-  document.querySelector('.crew-phone-caption').textContent = 'Marvel Crew · Trailer, crew and earnings in one app';
+  if (!phonePage) {
+    // These are feature descriptions in a snapshot, rather than app controls.
+    document.querySelectorAll('.crew-beats button').forEach(button => button.tabIndex = -1);
+    document.querySelector('.crew-phone-caption').textContent = 'Marvel Crew · Trailer, crew and earnings in one app';
+  }
 }

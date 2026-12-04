@@ -1,12 +1,10 @@
 // Review-only adaptation of reserve-3d.js at 0da3505. Shared model/finish assets,
 // with spherical camera travel to avoid cutting through the trailer on a wide cursor move.
-// Reserve stage in real 3D (v3 test, Claude 10-28). Owner: "i want people to lock this onto an axis and truly see all of
-// it, also I want the full screen to be the animation so the text and if they click it locks the position"; "they just
-// need to hover over the 16ft one for it to transition". The exact film trailers (tools/export_viewer_glb.py), on the
+// Reserve stage in real 3D (v3 test, Claude 10-28). Owner: […]; […]. The exact film trailers (tools/export_viewer_glb.py), on the
 // round stage, from the fleet film's camera. Hover a trailer: it comes forward under the light and the camera flies to
 // it; then the cursor turns the view all the way round and from low to overhead; a click locks it (again to unlock).
 // The other trailer waits in a small card on the left: hovering it switches.
-// 10-29 owner: "I want the 3d trailer page to not be on the scroll down part, that should be a new page" -> reserve.html
+// 10-29 owner: […] -> reserve.html
 // (data-page="reserve"): the stage fills the left column, the size cards and checkout sit in a rail on the right; the
 // rail and the stage talk through two events on the section: 'rs:enter' (go to a size) and 'rs:size' (size shown).
 import * as THREE from 'three';
@@ -18,7 +16,7 @@ import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
 import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
 import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
 import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
-// 10-29 owner: "the paint is super bad looking and the display of it doesnt grab me" -> trailer v2 (tools/build_trailer_v2.py,
+// 10-29 owner: […] -> trailer v2 (tools/build_trailer_v2.py,
 // one 'Marvel <finish>' material per finish) gets its look here: gloss black clearcoat paint over metallic flake, blackout
 // plate, steel, rubber, lit marker lenses; a showroom of soft light boards for the paint to mirror, an overhead light frame
 // (area light) over the chosen trailer, a polished stage floor that reflects the trailers, a little bloom on the lights,
@@ -37,18 +35,17 @@ function start(sec) {
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fancy = !matchMedia('(max-width:860px)').matches;
   const b2t = ([x, y, z]) => new THREE.Vector3(x, z, -y);          // Blender Z-up -> three Y-up
-  // 10-30 owner: "the lighting that hits the trailers does not approach displaying the trailers right, can I view 3
-  // different setups with different lighting" -> ?light=a|b|c (or data-light on the section) picks a rig; '' is the
+  // 10-30 owner: […] -> ?light=a|b|c (or data-light on the section) picks a rig; '' is the
   // rig as it was. Gloss black only reads as black when most of what it mirrors is dark and a few things are bright, so
   // each rig is a dark surround with its own bright shapes:
   //   a 'showroom': dark-grey cyc, one big soft overhead box and two soft keys: broad, soft highlights, the body reads as a shape
   //   b 'daylight': sky dome + a soft sun over grey ground: the roof mirrors the sky, a horizon line runs along the sides
   //   c 'reveal':   black room, slim hard rims, one roof line, cyan at stage height: edges only, deep black body
-  // 13:55 owner: "I think 3 should be the best, make that on live" -> the outdoor lot is the reserve page's rig; the film
+  // 13:55 owner: […] -> the outdoor lot is the reserve page's rig; the film
   // studio stays at ?light=film, the morning rig at ?light=old.
   const LIGHT = sec.dataset.light || (location.search.match(/[?&]light=(old|film|white|reveal|outdoor)\b/) || [])[1] || 'outdoor';
   const PRESET = {
-    // '' (12:40, owner: "same brightness and glossiness" as the films, "this is our showroom"): the films' studio. The paint
+    // '' (12:40, owner: […] as the films, […]): the films' studio. The paint
     // is already the film's (stage_gloss_blender.py BODY); what differed was the light. Cycles saw only the lamps the
     // intro-quality-v5 rig makes visible to glossy rays: small raking keys low along the sides, cool rim strips high
     // behind the rooflines, one long clearcoat streak, slim light frames overhead; the room itself near black and almost
@@ -57,7 +54,7 @@ function start(sec) {
     // emissive panels in the reflection map (no PMREM blur), the overhead pool only over the chosen trailer.
     film: {exposure: 1.0, hemi: [0xcfe3ea, 0x0a0e10, .12], head: 0, frame: [3.5, 8.5, 3.2], bloom: [.4, .5, 2.0], floor: .12, sigma: 0, vinyl: .05},
     old: {exposure: 1.12, hemi: [0xcfe3ea, 0x0a0e10, .35], head: 1.5, frame: [5, 8.5, 3.2], bloom: [.45, .5, 1.6], floor: .25},
-    // 13:30 owner: "I told you to make 3 completely different ones so we can choose": three worlds, not three lamp placements.
+    // 13:30 owner: […]: three worlds, not three lamp placements.
     // Each sets the room, floor and colour as well as the light.
     white:   {exposure: 1.0, hemi: [0xffffff, 0x9aa0a4, .9], head: 0, frame: [1.5, 8.5, 3.2], bloom: [.25, .5, 2.6], floor: .5,
               bg: 0xe6e9eb, fog: [16, 44], floorColor: 0xd3d7da, floorRough: .42, deck: 0xb6bdc1, vinyl: .02},
@@ -106,7 +103,7 @@ function start(sec) {
     g.userData.glow = glow; return g;
   }
   const deckGroup = stage(6.4); scene.add(deckGroup);
-  // 10-30 owner: "at some views the light becomes blinding" -> the sun, two rims and the head light were directional lights
+  // 10-30 owner: […] -> the sun, two rims and the head light were directional lights
   // and the light frame had a 180 cd spot: a dead-flat gloss panel mirrors a directional light as one solid white sheet
   // the moment the camera crosses its mirror angle (the sun off the roof from overhead, a rim off a side at 45 deg), the
   // spot's image lands on the roof from any view above 55 deg as a white blob, and the bloom spread both. Direct light is
@@ -186,7 +183,7 @@ function start(sec) {
       env.add(softbox(14, .5, 6, [0, 12, 2], [0, 0, 0], [.7, .9, 1]));            // one cool roof line
       env.add(softbox(16, .6, 3, [0, .6, 12], [0, .8, 0], [.3, .85, .91]));       // cyan along the lower body from the front, the stage glow
     } else {                                           // outdoors: a low warm sun, blue sky, asphalt ground; the sky is the backdrop too
-      // 10-30 owner: "a long [line] in the middle of the roof that people will mistake as the wall": a flat black roof mirrors
+      // 10-30 owner: […]: a flat black roof mirrors
       // the horizon as a hard line. The ground-to-sky step is a slow blend (-0.12 to +0.2 of the dome), so the roof shows
       // a soft gradient, never an edge.
       env.add(gradientSphere(60, [[-1, [.11, .105, .1]], [-.12, [.15, .145, .14]], [-.04, [.3, .29, .28]], [.03, [.7, .66, .6]], [.1, [1.0, .92, .84]], [.2, [.75, .82, 1.0]], [.6, [.45, .6, .95]], [1, [.35, .5, .9]]]));
@@ -281,7 +278,7 @@ function start(sec) {
     wood: {color: 0x8a6a48, roughness: .8, envMapIntensity: .5},
     liner: {color: 0x6f6963, roughness: .75, envMapIntensity: .5},
     rubber: {color: 0x0d0d0d, roughness: .8, envMapIntensity: .4},
-    // the film's own trailers (owner 10-29: "I want the old trailer but give it the glossy ness and shine")
+    // the film's own trailers (owner 10-29: […])
     accent: {color: 0x43d5e4, metalness: .2, roughness: .3, clearcoat: 1, clearcoatRoughness: .03, emissive: 0x43d5e4, emissiveIntensity: .22, envMapIntensity: 1},
     filmtrim: {color: 0x4a5558, metalness: .9, roughness: .3, envMapIntensity: 1.2}
   };
@@ -311,8 +308,7 @@ function start(sec) {
   }
 
   // the film trailer's side, roof, rear and V-nose panels are scanned surfaces, a few mm wavy: fine under the film's satin
-  // metal, broken-up streaks under gloss. 10-30 owner: "the v nose walls have a horrible paint job/texture, it looks very
-  // worn" -> the nose walls sit 25 deg off the axis, right on the old axis-only cut, so half their triangles snapped to the
+  // metal, broken-up streaks under gloss. 10-30 owner: […] -> the nose walls sit 25 deg off the axis, right on the old axis-only cut, so half their triangles snapped to the
   // axis and half kept the wobble (the camouflage). Now the flat panels come from the mesh itself: triangle normals are
   // clustered (8 deg cones, area-weighted) and every triangle within 25 deg of a panel of 0.04 m2 or more takes that
   // panel's mean normal; the rest (fenders, rounded trim) keep the model's own smooth normals
@@ -424,8 +420,7 @@ function start(sec) {
     setPanel(size); light(size);
     for (const [s, t] of Object.entries(T)) t.show = s === size;
     radius = size === '20' ? 13.5 : 11.5;             // the framing: the 16 ft fills the frame the way the 20 ft does
-    // 10-30 owner: "if I click to lock the trailer then I switch to view another one I want that same pov on the other
-    // trailer not to just unlock when I switch" -> the lock, the azimuth and the elevation carry over; only the first entry
+    // 10-30 owner: […] -> the lock, the azimuth and the elevation carry over; only the first entry
     // from the overview picks its angle from where the camera already is
     if (!from) { az = Math.atan2(cur.pos.z - T[size].group.position.z, cur.pos.x - T[size].group.position.x); el = .3; }
     setRamp(0);
@@ -451,8 +446,7 @@ function start(sec) {
   }
 
   // ---- pointer: hover a trailer to go to it; then the cursor turns the view; click locks
-  // 10-30 owner: "I want that to follow everywhere even when off the screen unless clicked off, I want it to follow even
-  // when its selecting on the trailer. They have to click when they want a solid move" -> the cursor steers from anywhere
+  // 10-30 owner: […] -> the cursor steers from anywhere
   // on the page (the rail and its cards, the masthead, the trailer itself) on every page and variant, not only variant B;
   // when the pointer leaves the window the view simply holds. A click on the stage, the trailer included, locks the view
   // where it is (the cursor no longer turns it); a click again frees it. Touch and pen still drag

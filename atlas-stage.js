@@ -134,6 +134,8 @@ export function createStage() {
       // Updating history during pagehide is discarded by some browsers on reload.
       try { saved ??= JSON.parse(sessionStorage.getItem(storageKey)); } catch {}
     }
+    // 11-25 owner: the intro […]: a reload inside the opening film starts it again from the top
+    if (saved?.id === 'top' && Number(saved.progress) <= .25 + 1e-4) saved = null;
     const scene = saved?.hash === location.hash && scenes.find(s => (s.element.id || 'footer') === saved.id);
     if (scene && Number.isFinite(saved.progress)) {
       const inset = scene.index === 0 ? 0 : viewport * HANDOFF_VIEWPORTS / 2;
@@ -162,11 +164,18 @@ export function createStage() {
       const inset=scene.index===0?0:viewport*(HANDOFF_VIEWPORTS/2);
       const end=scene.start+inset+clamp(p)*(scene.length-inset-viewport*(HANDOFF_VIEWPORTS/2));
       if(reduced.matches){scrollTo({top:end,behavior:'instant'});update();return Promise.resolve(true);}
-      const start=scrollY,at=performance.now(),duration=620;
+      // 11-28 owner: […]. The slide used to cover the whole gap (18,000 px of the intro's track) in 0.62 s, so it read as a cut.
+      // Now it starts one screen before the next section and glides that last screen, both sections in view together.
+      // Down: start at the beginning of the 1.5-screen hand-off and glide through it. Up: glide back through the hand-off
+      // (the section slides down, the earlier one comes back), then the rest of the gap in one step (the earlier scene is
+      // pinned on the same frame there, so nothing visibly jumps).
+      let start=scrollY,glideTo=end;const dir=Math.sign(end-start),span=viewport*HANDOFF_VIEWPORTS;
+      if(Math.abs(end-start)>span*1.05){if(dir>0){start=end-span;scrollTo({top:start,behavior:'instant'});update();}else glideTo=start-span;}
+      const at=performance.now(),duration=1000;
       return new Promise(resolve=>{
         finishTransition=resolve;
-        function tick(now){const p=clamp((now-at)/duration),ease=p*p*(3-2*p);scrollTo({top:start+(end-start)*ease,behavior:'instant'});update();
-          if(p<1)transitionFrame=requestAnimationFrame(tick);else{transitionFrame=0;finishTransition=null;resolve(true);}}
+        function tick(now){const p=clamp((now-at)/duration),ease=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;scrollTo({top:start+(glideTo-start)*ease,behavior:'instant'});update();
+          if(p<1)transitionFrame=requestAnimationFrame(tick);else{if(glideTo!==end){scrollTo({top:end,behavior:'instant'});update();}transitionFrame=0;finishTransition=null;resolve(true);}}
         transitionFrame=requestAnimationFrame(tick);
       });
     },

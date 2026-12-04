@@ -28,6 +28,7 @@ if(section){
    // Let the phone page scroll at native text size. Reserving a real stage
    // above the form keeps the product visible even on short ad landing views.
    section.style.setProperty('--reserve-form-height',`${measure(1)}px`);
+   section.dataset.screenFit='true';
    return;
   }
   // Text reflows as it grows. Find the largest readable scale that fits rather
@@ -38,6 +39,7 @@ if(section){
    if(measure(scale)<=targetHeight-1)low=scale;else high=scale;
   }
   section.style.setProperty('--reserve-form-height',`${measure(low)}px`);
+  section.dataset.screenFit='true';   // 12-02: the form shows from here on (reserve-screen.css keeps it unseen until its first sizing, so it never jumps)
  }
  function schedule(){if(!queued){queued=true;requestAnimationFrame(fit);}}
  new ResizeObserver(schedule).observe(section);

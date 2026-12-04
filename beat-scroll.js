@@ -1,15 +1,12 @@
 // Scroll and let go: the part plays at its normal speed. Keep scrolling: it goes faster with the scroll, smoothly, and
-// carries on past the part; let go and it settles back to normal speed (owner 10-26: "i need to be able to scroll and
-// let go and it plays normal"; "the second swipe activates a scroll ... to just scroll through but if someone lets go it
-// continues"; 1:1 was "crazy fast", 40% "too slow", "make do 50 percent", then "5 percent off" (45%); "I am scrolling and it doesnt speed up the
-// quote animation or the solo trailer or any, I need it to smoothly scroll past it"):
+// carries on past the part; let go and it settles back to normal speed (owner 10-26: […]; […]; 1:1 was […], 40% […], […], then […] (45%); […]):
 //   * a forward scroll (any speed), a swipe up or ArrowDown/PageDown/Space plays the next part at its normal speed:
 //     a chapter's film plays natively to the chapter's end (scene-playback.js playTo); between sections the page moves
 //     at one steady speed (GLIDE_VH_S) and the part there plays. A short scroll (START_WINDOW_MS) does nothing more;
 //   * scrolling on, or scrolling again: a playing film runs faster, FOLLOW_GAIN of the scroll's speed over the film's own
 //     (up to scene-playback.js MAX_RATE), still playing natively so the motion stays smooth, and runs straight on into
 //     the next chapter (scene-playback.js extendTo). Between sections the page moves at the same steady speed whether
-//     they scroll or not (owner 10-26: "it scrolls down too slow I want a consistent speed across the whole thing"),
+//     they scroll or not (owner 10-26: […]),
 //     and while they keep scrolling it carries on from part to part. A phone drag moves the page FOLLOW_GAIN of the finger;
 //   * letting go: the film eases back to its normal speed (RATE_DOWN_TAU) and finishes the part, then holds. Let go
 //     inside a section without a film (numbers, specs, app) it stays there; in a hand-off it glides on to the next part.
@@ -38,8 +35,7 @@ export function installBeatScroll({stage,tracks,playback,getActive,readProgress}
  const sections=()=>[...document.querySelectorAll('main > section')];
  const maxScroll=()=>Math.max(0,document.documentElement.scrollHeight-innerHeight);
  function tourStarts(){
-  // The tour as three things (owner 10-24: "I want the understand the job to be one scroll so it shows the entire
-  // workflow from equipment to work all in one scroll"): the arrival at the job, the whole workflow (equipment,
+  // The tour as three things (owner 10-24: […]): the arrival at the job, the whole workflow (equipment,
   // vision, RTK, quote, work) and the operator story (grass in, product out, imagine). The fractions are where the
   // captions switch on the installed films: the desktop film (2302 frames, operator in the second half) and the
   // phone film (1381 frames, no operator, so its workflow runs to the end).

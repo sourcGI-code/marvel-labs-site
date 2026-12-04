@@ -147,7 +147,12 @@ export function installSiteAnalytics(win, config = win.MARVEL_MARKETING?.clarity
     h2{font-size:18px;line-height:1.3;margin:0 0 10px}p{font-size:14px;margin:0 0 14px}a{color:#bde9ed;text-underline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:10px}
     button{font:inherit;font-size:14px;min-height:44px;padding:10px 14px;border:1px solid #93a5ad;border-radius:6px;background:transparent;color:inherit;cursor:pointer;flex:1}
     button:focus-visible,a:focus-visible{outline:3px solid #a6e5ec;outline-offset:3px}button:hover{background:#29373e}
-    @media(max-width:480px){:host{inset:auto 12px 12px 12px;max-width:calc(100vw - 24px)}.card{width:100%;padding:16px}}
+    @media(max-width:480px){:host{inset:auto 12px 12px 12px;max-width:calc(100vw - 24px)}
+      /* Phones: the same words and the same two 44 px buttons in less height (the text and its link run on as one
+         paragraph; the card's own line height is set too, or each line keeps the 16 px line's height). */
+      .card{width:100%;padding:12px 14px 14px;font-size:13px;line-height:1.4}h2{font-size:16px;margin:0 0 4px}p{display:inline;font-size:inherit}
+      .actions{margin-top:10px;gap:8px}button{font-size:13px;padding:8px 6px}}
+    @media(max-width:340px){button{font-size:12px;padding:8px 4px}}
   </style><section class="card" role="dialog" aria-labelledby="analytics-title" hidden>
     <h2 id="analytics-title">Help improve this website?</h2>
     <p class="description">With your permission, Microsoft Clarity records clicks, scrolling and page visits to help us understand where visitors get stuck. Form entries are masked. Microsoft also uses this data to improve its products.</p>
@@ -156,6 +161,32 @@ export function installSiteAnalytics(win, config = win.MARVEL_MARKETING?.clarity
   </section>`;
   doc.body.append(host);
   const card = ui.querySelector('.card');
+  // 12-02 (outside audit): on phones the open prompt sat on "Review reservation" and took the tap. While the prompt
+  // is open the page is told so (data-analytics-prompt="open" on <html>) and how much of the screen the prompt
+  // takes, in px: --marvel-consent-room from the bottom edge, --marvel-consent-side from the right edge. A page
+  // whose main action lives down there ends above the prompt: see reserve-screen.css. All three are removed
+  // again the moment the prompt closes.
+  const root = doc.documentElement;
+  function publishRoom() {
+    if (card.hidden) { root.removeAttribute('data-analytics-prompt'); root.style.removeProperty('--marvel-consent-room'); root.style.removeProperty('--marvel-consent-side'); return; }
+    root.setAttribute('data-analytics-prompt', 'open');
+    const box = card.getBoundingClientRect();
+    if (box.height > 0) {
+      root.style.setProperty('--marvel-consent-room', Math.ceil(win.innerHeight - box.top + 8) + 'px');
+      root.style.setProperty('--marvel-consent-side', Math.ceil(win.innerWidth - box.left + 8) + 'px');   // how far it reaches in from the right edge
+    }
+  }
+  function hide() { card.hidden = true; publishRoom(); }
+  // Pages that scroll as one document get that much empty room after their last line while the prompt is open, so
+  // their last links can be scrolled clear of it. Two pages are left out: the reservation screen, which does not
+  // scroll as a document and ends above the prompt by its own rule (reserve-screen.css), and the homepage
+  // (body[data-section-transitions]), whose sections are full-screen scenes fixed to the window, so room after
+  // the last line would change nothing there.
+  const roomStyle = doc.createElement('style');
+  roomStyle.textContent = 'html[data-analytics-prompt=open] body:not(.reserve-screen):not([data-section-transitions]){padding-bottom:var(--marvel-consent-room,0px)}';
+  doc.head.append(roomStyle);
+  try { new win.ResizeObserver(publishRoom).observe(card); } catch { /* Without it the size measured on opening stays. */ }
+  win.addEventListener('resize', publishRoom);
   const settingsHost = doc.createElement('span');
   settingsHost.id = 'marvel-analytics-settings';
   const settingsUI = settingsHost.attachShadow({mode:'open'});
@@ -169,22 +200,23 @@ export function installSiteAnalytics(win, config = win.MARVEL_MARKETING?.clarity
     ui.querySelectorAll('[data-choice]').forEach(button => button.hidden = out);
     ui.querySelector('[data-close]').hidden = !out;
     card.hidden = false;
+    publishRoom();
     if (focus) ui.querySelector(out ? '[data-close]' : '[data-choice="declined"]').focus();
   }
   function choose(choice) {
     try { win.localStorage.setItem(CONSENT_KEY, JSON.stringify({version:CONSENT_VERSION, choice, expires:Date.now()+CONSENT_AGE})); } catch {}
-    card.hidden = true;
+    hide();
     settingsUI.querySelector('button').focus({preventScroll:true});
     if (choice === 'accepted') start(); else stop();
   }
   settingsUI.querySelector('button').addEventListener('click', () => show(true));
   ui.querySelectorAll('[data-choice]').forEach(button => button.addEventListener('click', () => choose(button.dataset.choice)));
-  ui.querySelector('[data-close]').addEventListener('click', () => { card.hidden = true; settingsUI.querySelector('button').focus(); });
+  ui.querySelector('[data-close]').addEventListener('click', () => { hide(); settingsUI.querySelector('button').focus(); });
   // A decision made in another tab also applies to this tab.
   win.addEventListener('storage', e => {
     if (e.key !== CONSENT_KEY) return;
     const choice = savedChoice();
-    card.hidden = true;
+    hide();
     if (choice === 'accepted') start(); else { stop(); if (!choice && !optedOut()) show(); }
   });
   const result = {status:'ready', get active() { return active; }};

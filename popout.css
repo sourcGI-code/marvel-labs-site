@@ -671,7 +671,7 @@ body[data-autoplay-blocked=true]:not([data-animation-playback=playing]) .platfor
    bright first pixel row, no seam). Text-only sections already sit on the same --bg. */
 .immersive [data-experience=official] .scene-host:after{content:'';position:absolute;inset:-1px 0;z-index:1;pointer-events:none;background:linear-gradient(180deg,var(--bg) 0,transparent var(--edge-fade,9%),transparent calc(100% - var(--edge-fade,9%)),var(--bg) 100%)}
 
-/* One type floor across sections (owner: "everything needs to have the same"): mono labels 10px, fine print
+/* One type floor across sections (owner: […]): mono labels 10px, fine print
    10.5px, on every viewport. :is() with an id lifts these over the older per-section 6-9px rules. */
 :root{--t-mono:10px;--t-fine:10.5px}
 [data-experience=official] :is(#platform-tag,#tour-kicker,#field-status,#platform-invitation,#hero-count,#hero-step,#tour-count,#sizes .eyebrow,#story .offer-section-top>*,#founding .offer-section-top>*,#contact>.eyebrow,.official-tour .field-modes span,.official-tour .vision-feed,.route-quote-kicker,.delivery-price-plans span){font-size:var(--t-mono)}
@@ -689,7 +689,7 @@ body[data-autoplay-blocked=true]:not([data-animation-playback=playing]) .platfor
  html.immersive [data-experience=official] .site-footer{padding-inline:28px}
 }
 
-/* ---------- Owner 10-24 (Page1_Website_edits.docx): "It needs to look like the old website" ---------- */
+/* ---------- Owner 10-24 (Page1_Website_edits.docx): […] ---------- */
 /* Square buttons: every pill squares off through the token; buttons take the old site's outlined square with the
    arrow in the accent colour, filled on hover. Cards keep their corners (only buttons were asked for). */
 :root{--r-pill:0}
@@ -737,7 +737,7 @@ html.immersive [data-experience=official] #story .offer-actions .offer-button{bo
 [data-experience=official] .platform-pin .delivery-size a:is(:hover,:focus-visible){background:var(--accent)!important;color:var(--bg)!important}
 [data-experience=official] .platform-pin .delivery-size a:is(:hover,:focus-visible) span{color:var(--bg)!important}
 
-/* Owner 10-24: "I just don't want anything blocking". Plain copy (no card), narrow and up top, the letters with a
+/* Owner 10-24: […]. Plain copy (no card), narrow and up top, the letters with a
    soft shadow; during the arrival the film is shifted so the parked trailer is centred in the space right of the copy
    (hero-frame.js measures it per screen), its new left edge faded. The delivery hold (.is-comparing) keeps its own framing. */
 [data-experience=official] .platform-pin:not(.is-comparing) #hero-description{max-width:300px}
@@ -749,7 +749,7 @@ html.immersive [data-experience=official] #story .offer-actions .offer-button{bo
 [data-experience=official] .platform-pin.is-comparing #hero-visual{translate:none;-webkit-mask-image:none;mask-image:none;transition:translate .9s cubic-bezier(.2,.7,.2,1)}
 @media (max-width:1250px){[data-experience=official] .platform-pin:not(.is-comparing) #hero-title{font-size:clamp(40px,4.6vw,58px)}}
 @media (max-width:760px){[data-experience=official] .platform-pin:not(.is-comparing) #hero-visual{translate:none;-webkit-mask-image:none;mask-image:none}}
-/* Owner 10-25 "the visuals of the 3d scene are not fitting to every laptop": on short, wide windows the delivery hold
+/* Owner 10-25 […]: on short, wide windows the delivery hold
    zooms the film OUT so both trailers sit between the size cards (film-framing.js minZoom). The film then no longer
    covers the stage: its edges are feathered (recorded-scene.js --film-feather) into the film's own edge black, and the
    old poster behind it stays hidden. */
@@ -767,7 +767,7 @@ html.immersive [data-experience=official] #story .offer-actions .offer-button{bo
  [data-experience=official] .platform-pin #sizes .delivery-size h3{margin-bottom:8px}
  [data-experience=official] .platform-pin #sizes .delivery-size dl{margin-bottom:10px}
 }
-/* Owner 10-25 "fix the first section so it matches every screen". (1) hero-frame.js may scale the film down where the
+/* Owner 10-25 […]. (1) hero-frame.js may scale the film down where the
    space right of the copy is too narrow (4:3 tablets): its other three edges then feather in proportion
    (--hero-feather; 0 = exactly the old left-edge fade). (2) Between the phone layout and 1240 px the earnings strip sits
    in a narrow gap between the cards: two columns, with the formula on its own line. */
@@ -778,10 +778,10 @@ html.immersive [data-experience=official] #story .offer-actions .offer-button{bo
  [data-experience=official] .platform-pin .delivery-earnings-row{grid-template-columns:auto 1fr;gap:8px 16px}
  [data-experience=official] .platform-pin .delivery-earnings-row .delivery-equation{grid-column:1/-1;margin:0}
 }
-/* Owner 10-25 "every screen": phones held sideways and other very short landscape windows (<=520 px tall) get the
+/* Owner 10-25 […]: phones held sideways and other very short landscape windows (<=520 px tall) get the
    desktop layout with only ~400 px of height. The intro copy tightens; the delivery cards keep size, price and link
    (their spec rows are on the size pages); the earnings strip, which covered the headline, steps aside here (the same
-   numbers are in "The numbers" section further down). */
+   numbers are in […] section further down). */
 @media (min-width:761px) and (max-height:520px){
  [data-experience=official] .platform-pin:not(.is-comparing) #hero-title{font-size:30px;line-height:1.02}
  [data-experience=official] .platform-pin:not(.is-comparing) #hero-description{font-size:11px;line-height:1.45;max-width:330px;margin-top:10px}

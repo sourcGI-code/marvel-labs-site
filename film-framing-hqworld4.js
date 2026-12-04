@@ -17,7 +17,7 @@ export function placeTrueWorldFilm(w,h,W,H){
 //            film's CSS object-position (popout.css) so the opening -> cargo handoff shows no jump.
 // minZoom    lower limit (default 1 = always cover). Below 1 the film may sit inside the host, fully within it on
 //            any axis it no longer fills; recorded-scene.js then feathers its edges into the page (owner 10-25:
-//            "the visuals of the 3d scene are not fitting to every laptop": on short, wide windows cover made the
+//            […]: on short, wide windows cover made the
 //            delivered trailers so big that the size cards hid them).
 // maxZoom    upper limit for any push-in (1.6 keeps the 2560 px desktop film sharp at 1440 px). The CSS
 //            variable --hold-zoom (popout.css) caps it again for every film: set it to 1 to turn every push-in off.

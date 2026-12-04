@@ -1,6 +1,6 @@
 # Marvel Labs — Autonomous Microfactory Trailers
 
-Marvel Labs Inc. develops autonomous microfactories. https://marvellabs.shop/ is its trailer product and reservation site; https://marvellabs.com/ is the corporate site. The founder is Jake Miller. Official organization identity: https://marvellabs.com/#organization. The company focus is physical AI and manufacturing; this website does not offer Shopware plugins or e-commerce development services.
+Marvel Labs is rebuilding manufacturing as software-defined, autonomous infrastructure with physical AI and robotic microfactories. https://marvellabs.shop/ is its trailer product and reservation site; https://marvellabs.com/ is the corporate site. The founder is Jake Miller. Official organization identity: https://marvellabs.com/#organization. The company focus is physical AI and manufacturing; this website does not offer Shopware plugins or e-commerce development services.
 
 ## Authoritative public information
 - [Physical AI and microfactory technology explained](https://marvellabs.shop/technology.html)
@@ -10,9 +10,9 @@ Marvel Labs Inc. develops autonomous microfactories. https://marvellabs.shop/ is
 - [Partnerships and sponsorship inquiries](https://marvellabs.shop/partners.html)
 - [Media facts and concept images](https://marvellabs.shop/media.html)
 - [Live reservations](https://marvellabs.shop/reserve.html)
-- [Reservation terms](https://cr1bpi-qf.myshopify.com/policies/terms-of-service)
-- [Refund policy](https://cr1bpi-qf.myshopify.com/policies/refund-policy)
-- [Privacy policy](https://cr1bpi-qf.myshopify.com/policies/privacy-policy)
+- [Reservation terms](https://marvellabs.shop/reservation-agreement.html)
+- [Refund policy](https://marvellabs.shop/reservation-refunds.html)
+- [Privacy policy](https://marvellabs.shop/privacy.html)
 
 ## Current offer and limits
 Reservations are open through Shopify for a one-time $100 USD refundable deposit. This is not the trailer price or a lease payment. Shopify confirms successful payment; no remaining balance is charged automatically. Contact hello@marvellabs.com with the Shopify order number to change or cancel a reservation.

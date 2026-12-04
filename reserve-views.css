@@ -1,0 +1,64 @@
+/* Reservation page: pictures of the trailer in place of the live 3D stage (reserve-views.js). The script places
+   each picture so the trailer fills the free part of the stage; the values here are the same place worked out in
+   CSS alone, for the moment before the script runs. */
+body.reserve-screen #reserve.views-stage .rv-show{background:#04070a}
+body.reserve-screen #reserve.views-stage .rs-3d{display:block}
+body.reserve-screen #reserve.views-stage .rv-preview{opacity:0;visibility:hidden}
+body.reserve-screen #reserve.views-stage :is(.rs-back,.rs-lock,.rs-ramp-btn,.rs-3d-bar){display:none!important}
+#reserve.views-stage .rvv{position:absolute;inset:0;overflow:hidden;container-type:size;touch-action:pan-y;cursor:default}
+#reserve.views-stage .rvv-pic{position:absolute;left:0;top:0;display:block;max-width:none;width:92cqw;height:auto;aspect-ratio:2752/1536;
+  transform:translate(8.6cqw,calc(50cqh - 92cqw*.279 - 4cqh));opacity:0;transition:opacity .5s ease;pointer-events:none;user-select:none;-webkit-user-drag:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 99.3%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 89%,transparent 100%);
+  mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 99.3%,transparent 100%),linear-gradient(180deg,transparent 0,#000 9%,#000 89%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-composite:intersect}
+#reserve.views-stage .rvv-pic.is-on{opacity:1}
+@media (max-width:860px){#reserve.views-stage .rvv-pic{width:122cqw;transform:translate(-23cqw,calc(38cqh - 122cqw*.279))}}
+
+/* the row of small pictures: one per view */
+#reserve.views-stage .rvv-nav{position:absolute;left:var(--rvv-mid,50%);bottom:var(--rvv-row,13.5cqh);transform:translateX(-50%);display:flex;gap:10px;padding:6px;border-radius:12px;
+  background:rgba(5,9,13,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.10)}
+#reserve.views-stage .rvv-nav[hidden]{display:none}
+#reserve.views-stage .rvv-nav button{position:relative;display:block;width:84px;padding:0;border:1px solid rgba(255,255,255,.16);border-radius:7px;overflow:hidden;background:#04070a;color:#fff;cursor:pointer;
+  opacity:.72;transition:opacity .2s ease,border-color .2s ease,transform .2s ease}
+#reserve.views-stage .rvv-nav button img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+#reserve.views-stage .rvv-nav button span{position:absolute;left:0;right:0;bottom:0;padding:9px 4px 3px;font:500 9.5px/1.1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;text-align:center;
+  background:linear-gradient(180deg,transparent,rgba(2,4,6,.86))}
+#reserve.views-stage .rvv-nav button:hover{opacity:1}
+#reserve.views-stage .rvv-nav button[aria-pressed="true"]{opacity:1;border-color:#4fd8e8;box-shadow:0 0 0 1px #4fd8e8}
+#reserve.views-stage .rvv-nav button:focus-visible{outline:2px solid #4fd8e8;outline-offset:2px}
+@media (max-width:860px){
+  #reserve.views-stage .rvv-nav{bottom:var(--rvv-row,19cqh);gap:6px;padding:4px;border-radius:9px}
+  #reserve.views-stage .rvv-nav button{width:50px;border-radius:5px}
+  #reserve.views-stage .rvv-nav button span{display:none}
+}
+/* the 360 view: an offline render drawn on a canvas. Drag anywhere on the stage, or use the bar under the trailer */
+#reserve.views-stage .rvv{-webkit-user-select:none;user-select:none}
+#reserve.views-stage .rvv.is-spin{cursor:grab}
+#reserve.views-stage .rvv.is-spin.is-turning{cursor:grabbing}
+#reserve.views-stage canvas.rvv-pic{aspect-ratio:3/2}
+#reserve.views-stage canvas.rvv-pic:not(.is-on){visibility:hidden;transition:opacity .5s ease,visibility 0s linear .5s}
+#reserve.views-stage .rvv-turn{position:absolute;left:var(--rvv-mid,50%);bottom:calc(var(--rvv-row,13.5cqh) + 78px);transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:5px 14px;border-radius:999px;
+  background:rgba(5,9,13,.55);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.10);color:#dfe7ee;
+  font:500 10px/1 "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+#reserve.views-stage .rvv-turn[hidden]{display:none}
+#reserve.views-stage .rvv-turn input{-webkit-appearance:none;appearance:none;display:block;width:168px;height:24px;margin:0;padding:0;background:transparent;cursor:ew-resize}
+#reserve.views-stage .rvv-turn input::-webkit-slider-runnable-track{height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
+#reserve.views-stage .rvv-turn input::-moz-range-track{height:2px;border-radius:2px;background:rgba(255,255,255,.3)}
+#reserve.views-stage .rvv-turn input::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-6px;border:0;border-radius:50%;background:#4fd8e8}
+#reserve.views-stage .rvv-turn input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#4fd8e8}
+#reserve.views-stage .rvv-turn input:focus-visible{outline:2px solid #4fd8e8;outline-offset:3px;border-radius:12px}
+@media (max-width:860px){
+  #reserve.views-stage .rvv-turn{bottom:calc(var(--rvv-row,19cqh) + 45px);gap:8px;padding:3px 10px;font-size:9px}
+  #reserve.views-stage .rvv-turn input{width:118px}
+}
+/* while the analytics prompt is open (first visit, bottom right): the row and the bar in their small size beside it
+   (is-tight), the bar left out when the row had to go above the prompt (no-bar), both out when there is no room (is-covered) */
+#reserve.views-stage .rvv.is-tight .rvv-nav{bottom:calc(var(--rvv-row,13.5cqh) + 23px);gap:6px;padding:4px;border-radius:9px}
+#reserve.views-stage .rvv.is-tight .rvv-nav button{width:50px;border-radius:5px}
+#reserve.views-stage .rvv.is-tight .rvv-nav button span{display:none}
+#reserve.views-stage .rvv.is-tight .rvv-turn{bottom:calc(var(--rvv-row,13.5cqh) + 68px);gap:8px;padding:3px 10px;font-size:9px}
+#reserve.views-stage .rvv.is-tight .rvv-turn input{width:118px}
+#reserve.views-stage .rvv.is-moving :is(.rvv-nav,.rvv-turn){transition:left .3s ease}
+@media (prefers-reduced-motion:reduce){#reserve.views-stage .rvv.is-moving :is(.rvv-nav,.rvv-turn){transition:none}}
+#reserve.views-stage .rvv.no-bar .rvv-turn,#reserve.views-stage .rvv.is-covered .rvv-turn,#reserve.views-stage .rvv.is-covered .rvv-nav{visibility:hidden}
+@media (prefers-reduced-motion:reduce){#reserve.views-stage .rvv-pic,#reserve.views-stage canvas.rvv-pic:not(.is-on),#reserve.views-stage .rvv-nav button{transition:none}}

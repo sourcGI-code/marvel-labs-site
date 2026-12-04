@@ -1,6 +1,6 @@
 // Reserve page rail (Claude, 2026-10-29). Owner 10-29: the 3D trailers on their own page, laid out like Tesla's
 // Cybertruck reservation: the stage on the left with three numbers under it, on the right the size, the plan,
-// "Due today $100", name / email / phone, the legal line and one button. Settings: reserve-config.js.
+// […], name / email / phone, the legal line and one button. Settings: reserve-config.js.
 const sec = document.querySelector('section.rv');
 if (sec) start(sec);
 

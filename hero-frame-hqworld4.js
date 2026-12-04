@@ -1,9 +1,9 @@
-import {introFilmKind} from './film-sources-hqworld4.js?v=workday-hd-20261122';
+import {introFilmKind,loadFilmSources,sceneFilmSource} from './film-sources-hqworld4.js?v=workday-hd-20261122';
 // Preview only. Preserve the original glide over one genuinely expanded movie.
 // Restore the original right/left glide over the unchanged HQ
 // films. Projection is centered CONTAIN; there is no arrival zoom or tail dip.
 const GAP=36,EDGE=24,FPS=30,SLIDE_IN=1.8,SLIDE_OUT=2.7,RELEASE_MS=900;
-// Phones (owner 11-20: "positioning of the trailer is too the left too much on mobile"). The portrait film frames
+// Phones (owner 11-20: […]). The portrait film frames
 // the trailer against its left edge, and the cover crop cut a further strip off that side, so the nose was clipped
 // with empty floor to the right. Once the truck has passed the camera, the film is drawn from its own left edge and
 // enlarged (mobile-layout.css reads --phone-film-x / --phone-film-zoom; --phone-trailer-zoom there says how much and
@@ -107,7 +107,9 @@ export async function installHeroFrame(){
  if(!host||!story||!track)return;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  let data=null;
- try{const response=await fetch(new URL('hero-framing-fuller-graphite-v1/desktop-frame.json?v=fuller-graphite-intro-v1',import.meta.url));if(response.ok)data=await response.json();}catch{}
+ // 11-25 launch intro: a film framed to clear the headline itself sets glide:false (the glide data belong to the old film)
+ try{await loadFilmSources();}catch{}
+ if(sceneFilmSource('opening','desktop')?.glide!==false)try{const response=await fetch(new URL('hero-framing-fuller-graphite-v1/desktop-frame.json?v=fuller-graphite-intro-v1',import.meta.url));if(response.ok)data=await response.json();}catch{}
  let plan=null,pendingBuild=true,lastTranslate='',lastScale='';
  let visual={shift:0,scale:1},wasComparing=false,release=null,releaseStart=0,releaseFrom=null,phoneZoom=1,lastPhone='';
  let anim=null,animFrom=0,animRate=1,animPlan=null,checkedAt=0,est=null,estWall=0,lastDecodedTime=0;

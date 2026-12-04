@@ -5,7 +5,7 @@
     "revision": "scene-recovery-3d-20261125",
     "desktop": {
       "base": "assets/scene-recovery-v2/cargo",
-      "revision": "scene-recovery-3d-20261125",
+      "revision": "launch-delivery60b-20261125",
       "kind": "desktop",
       "trueWorld": {
         "version": 1,
@@ -17,16 +17,16 @@
         "cropY": 224
       },
       "videoFile": "desktop-web.mp4",
-      "quality": "native-30fps-every-frame-rendered",
+      "quality": "launch-stage-delivery",
       "nativeVideo": {
         "file": "desktop-web.mp4",
-        "width": 4608,
-        "height": 2048,
-        "framerate": 30,
-        "bitrate": 6870946,
-        "codec": "avc1.640034"
+        "width": 2304,
+        "height": 1024,
+        "framerate": 60,
+        "bitrate": 3834616,
+        "codec": "avc1.640032"
       },
-      "motionFps": 30,
+      "motionFps": 60,
       "modelRevision": "realism-v2",
       "reversedCopy": true
     },
@@ -46,39 +46,117 @@
   },
   "field": {
     "base": "assets/scene-recovery-v2/field",
-    "revision": "field-jobfirst-20261125-publish",
-    "video4kFile": "desktop-4k.mp4",
-    "video4kCodec": "av01.0.12M.08",
+    "revision": "field-jobfirst-20261203-clear-210658",
     "neighborhood": true,
     "operator": true,
-    "timelineFrames": 2629,
-    "operatorStartFrame": 1339,
+    "timelineFrames": 1621,
+    "operatorStartFrame": 569,
     "howItWorks": {
       "fieldLeadFrames": 0,
-      "deliveryStartFrame": 1639,
-      "deliveryFrames": 990,
+      "deliveryStartFrame": 769,
+      "deliveryFrames": 852,
       "order": "job-first",
-      "trim": "aerial-5s-3s-end-on-dropoff",
+      "trim": "tune-121708",
       "timeMap": [
         [
           0,
           0
         ],
         [
+          351,
+          117
+        ],
+        [
+          354,
+          118
+        ],
+        [
+          599,
+          310
+        ],
+        [
           600,
-          600
+          311
+        ],
+        [
+          937,
+          360
         ],
         [
           944,
-          750
+          361
         ],
         [
-          1175,
-          842
+          1165,
+          383
+        ],
+        [
+          1322,
+          384
+        ],
+        [
+          1404,
+          466
+        ],
+        [
+          1570,
+          467
+        ],
+        [
+          1671,
+          568
+        ],
+        [
+          1672,
+          569
+        ],
+        [
+          1970,
+          768
+        ],
+        [
+          1972,
+          769
+        ],
+        [
+          2073,
+          870
+        ],
+        [
+          2182,
+          871
+        ],
+        [
+          2295,
+          984
+        ],
+        [
+          2296,
+          985
+        ],
+        [
+          2475,
+          1164
+        ],
+        [
+          2476,
+          1165
+        ],
+        [
+          2805,
+          1494
+        ],
+        [
+          2806,
+          1495
+        ],
+        [
+          2931,
+          1620
         ],
         [
           2961,
-          2628
+          1620
         ]
       ]
     },
@@ -92,18 +170,20 @@
       "width": 1920,
       "height": 1080,
       "framerate": 30,
-      "bitrate": 3618416,
+      "bitrate": 3592229,
       "codec": "avc1.640032"
     },
     "footage": "ai-generated",
-    "reversedCopy": true
+    "reversedCopy": true,
+    "video4kFile": "desktop-4k.mp4",
+    "video4kCodec": "av01.0.12M.08"
   },
   "opening": {
     "base": "assets/scene-recovery-v2/opening",
-    "revision": "opening-hq-3d-20261125",
+    "revision": "void-20261203a-phone",
     "desktop": {
       "base": "assets/scene-recovery-v2/opening",
-      "revision": "opening-hq-3d-20261125",
+      "revision": "void-20261203a",
       "kind": "desktop",
       "trueWorld": {
         "version": 1,
@@ -114,77 +194,158 @@
         "cropX": 1328,
         "cropY": 224
       },
-      "videoFile": "desktop-hq.mp4",
-      "quality": "high-resolution-native-60fps",
+      "videoFile": "desktop-hq-void.mp4",
+      "quality": "launch-intro",
       "nativeVideo": {
-        "file": "desktop-hq.mp4",
+        "file": "desktop-hq-void.mp4",
         "width": 3840,
         "height": 1706,
         "framerate": 60,
-        "bitrate": 15834458,
+        "bitrate": 11439870,
         "codec": "avc1.640034"
       },
       "motionFps": 60,
       "modelRevision": "realism-v2",
       "playbackRevision": "opening-continuity-20261122",
-      "duration": 14,
+      "duration": 7.833333,
       "rewind": {
-        "start": 14.0
+        "start": 7.833333
       },
-      "ladder": 15
+      "ladder": 9,
+      "glide": false
     },
     "modelRevision": "realism-v2",
-    "videoFile": "mobile-hq.mp4",
+    "videoFile": "mobile-hq-void.mp4",
     "motionFps": 60,
     "nativeVideo": {
-      "file": "mobile-hq.mp4",
+      "file": "mobile-hq-void.mp4",
       "width": 1440,
-      "height": 2880,
+      "height": 1080,
       "framerate": 60,
-      "bitrate": 10856022,
-      "codec": "avc1.640033"
+      "bitrate": 4308741,
+      "codec": "avc1.64002a"
     },
-    "quality": "high-resolution-native-60fps",
+    "quality": "launch-intro",
     "playbackRevision": "opening-continuity-20261122",
-    "duration": 14,
+    "duration": 7.833333333333333,
     "rewind": {
-      "start": 14.0
+      "start": 7.833333333333333
     },
-    "ladder": 15
+    "ladder": 9
   },
   "fieldMobile": {
     "base": "assets/scene-recovery-v2/field",
-    "revision": "field-jobfirst-20261125-publish",
+    "revision": "field-jobfirst-20261203-clear-210658",
     "neighborhood": true,
     "operator": true,
-    "timelineFrames": 2629,
-    "operatorStartFrame": 1339,
+    "timelineFrames": 1621,
+    "operatorStartFrame": 569,
     "howItWorks": {
       "fieldLeadFrames": 0,
-      "deliveryStartFrame": 1639,
-      "deliveryFrames": 990,
+      "deliveryStartFrame": 769,
+      "deliveryFrames": 852,
       "order": "job-first",
-      "trim": "aerial-5s-3s-end-on-dropoff",
+      "trim": "tune-121708",
       "timeMap": [
         [
           0,
           0
         ],
         [
+          351,
+          117
+        ],
+        [
+          354,
+          118
+        ],
+        [
+          599,
+          310
+        ],
+        [
           600,
-          600
+          311
+        ],
+        [
+          937,
+          360
         ],
         [
           944,
-          750
+          361
         ],
         [
-          1175,
-          842
+          1165,
+          383
+        ],
+        [
+          1322,
+          384
+        ],
+        [
+          1404,
+          466
+        ],
+        [
+          1570,
+          467
+        ],
+        [
+          1671,
+          568
+        ],
+        [
+          1672,
+          569
+        ],
+        [
+          1970,
+          768
+        ],
+        [
+          1972,
+          769
+        ],
+        [
+          2073,
+          870
+        ],
+        [
+          2182,
+          871
+        ],
+        [
+          2295,
+          984
+        ],
+        [
+          2296,
+          985
+        ],
+        [
+          2475,
+          1164
+        ],
+        [
+          2476,
+          1165
+        ],
+        [
+          2805,
+          1494
+        ],
+        [
+          2806,
+          1495
+        ],
+        [
+          2931,
+          1620
         ],
         [
           2961,
-          2628
+          1620
         ]
       ]
     },
@@ -196,7 +357,7 @@
       "width": 1280,
       "height": 720,
       "framerate": 30,
-      "bitrate": 2196993,
+      "bitrate": 2175036,
       "codec": "avc1.64001F"
     },
     "liteVideoFile": "mobile-lite.mp4",

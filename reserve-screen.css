@@ -217,3 +217,37 @@ body.reserve-screen #reserve .rv-preview figcaption{bottom:100px}
  body.reserve-screen #reserve [data-panel=configure]>.rd-finish,
  body.reserve-screen #reserve [data-order-field=Payment]{display:none}
 }
+
+/* 12-02: reserve-screen.js sizes the form to the window. Until its first pass the form is laid out but not shown, so a
+   visitor never sees it at one size and then jump to another (measured: that jump scored 0.13 on layout stability in
+   lab tests, "needs improvement"). Wide layout only; phones never jumped. If the script cannot run, the form shows by
+   itself after 1.5 s. */
+@media (min-width:861px) and (min-aspect-ratio:4/5){body.reserve-screen [data-reservation-layout=viewport]:not([data-screen-fit]) .rv-rail{visibility:hidden;animation:rv-rail-show 0s 1.5s forwards}}
+@keyframes rv-rail-show{to{visibility:visible}}
+
+/* 12-02 (outside audit): the analytics prompt (drawn by site-analytics.js over the bottom of the screen, shown until the
+   visitor answers it) covered "Review reservation" on phones and upright tablets and took the tap. While it is open,
+   site-analytics.js sets data-analytics-prompt="open" and --marvel-consent-room (the height it takes, in px) on <html>,
+   and the stacked layouts end where the prompt begins: the whole form, Review included, sits and scrolls above it.
+   The wide layout is not changed: its form is on the left, clear of the prompt. */
+@media(max-width:860px), (max-aspect-ratio:4/5){
+ html[data-analytics-prompt=open] body.reserve-screen{height:calc(100svh - var(--marvel-consent-room,0px));height:calc(100dvh - var(--marvel-consent-room,0px))}
+}
+/* Short landscape screens put the form on the left 47%: there the prompt keeps to the picture's side instead. */
+@media(min-width:600px) and (max-height:580px){
+ html[data-analytics-prompt=open] body.reserve-screen{height:100svh;height:100dvh}
+ body.reserve-screen #marvel-analytics-consent{max-width:calc(53vw - 36px)}
+}
+
+/* 2026-12-02 windows 861 to 1200 px wide (tablets held sideways, small laptop windows): the measurements strip was laid
+   out across the whole stage there and printed on top of the "$0 to lease / $100 deposit" figures. It is now one
+   compact row at the right, as on wide screens, without repeating the size; under 1090 px there is no room for both,
+   so the measurements strip is left out, as it already is on phones. */
+@media (min-width:861px) and (max-width:1200px){
+ body.reserve-screen #reserve .rv-metrics{left:auto;right:24px;padding:0 0 20px;grid-template-columns:repeat(3,auto);justify-content:end;gap:14px}
+ body.reserve-screen #reserve .rv-metrics-size{display:none}
+ body.reserve-screen #reserve .rv-metrics dd{font-size:20px}
+}
+@media (min-width:861px) and (max-width:1089px){
+ body.reserve-screen #reserve .rv-metrics{display:none}
+}

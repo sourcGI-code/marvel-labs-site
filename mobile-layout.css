@@ -125,7 +125,7 @@
  body.reserve-page .rd-dialog {padding:24px;scroll-padding-block:24px}
 }
 
-/* Owner 11-20: "positioning of the trailer is too the left too much on mobile". The portrait opening film frames
+/* Owner 11-20: […]. The portrait opening film frames
    the trailer against its left edge. On upright phones the trailer shots are drawn from the film's own left edge
    and enlarged, so the trailer sits in the middle; hero-frame-hqworld4.js moves --phone-film-x and
    --phone-film-zoom while the trailer sweeps across the frame, and recorded-scene-hqworld4.js starts the

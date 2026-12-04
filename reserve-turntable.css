@@ -1,0 +1,10 @@
+/* Reservation page: the real trailer turning on a large round stage (reserve-turntable.js, owner 2026-11-30).
+   The still picture lies over the live stage and fades away once the stage is drawn. */
+body.reserve-screen #reserve.turntable-stage .rv-show{background:#050708}
+body.reserve-screen #reserve.turntable-stage .rs-3d{display:block}
+body.reserve-screen #reserve.turntable-stage .rs-3d canvas{touch-action:pan-y;cursor:grab;transition:none}
+body.reserve-screen #reserve.turntable-stage .rs-3d canvas.is-turning{cursor:grabbing}
+body.reserve-screen #reserve.turntable-stage .rv-preview{transition:opacity .7s ease,visibility 0s linear .7s}
+body.reserve-screen #reserve.turntable-stage.rs-live .rv-preview{opacity:0;visibility:hidden}
+body.reserve-screen #reserve.turntable-stage :is(.rs-back,.rs-lock,.rs-ramp-btn){display:none!important}
+@media (max-width:860px){body.reserve-screen #reserve.turntable-stage .rs-3d-bar{display:none!important}}

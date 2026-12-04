@@ -29,7 +29,7 @@ function fitPortrait(pos,target,{x0,x1,height,fov,weight}){
  pos.copy(target).addScaledVector(horizontal,mix(start,high,weight));pos.y+=eyeHeight;
 }
 // Shared camera choreography for the live preview and offline Blender film.
-// calm (owner 10-24: "remove the shaking up and down when the truck goes by"): the lift keeps its path to the wide
+// calm (owner 10-24: […]): the lift keeps its path to the wide
 // view but drops the kick, the 1.2 m rise-and-fall and the pitch/roll ringing. The baked film uses it; the live preview
 // keeps the authored take unless asked.
 export function openingPose(p,take,{front,towOffset,mobile=false,calm=false}){

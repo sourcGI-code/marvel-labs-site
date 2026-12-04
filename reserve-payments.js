@@ -38,12 +38,12 @@ export function installReservationPayments({sec, form, selection, navigate = url
   const consent = review.querySelector('.rd-consent span');
   consent.replaceChildren(document.createTextNode('I’ve read the '));
   const policyLink = document.createElement('a');
-  policyLink.href = shopify ? 'https://cr1bpi-qf.myshopify.com/policies/terms-of-service' : 'payments/reservation.html'; policyLink.target = '_blank'; policyLink.rel = 'noopener';
+  policyLink.href = shopify ? 'reservation-agreement.html' : 'payments/reservation.html'; policyLink.target = '_blank'; policyLink.rel = 'noopener';
   policyLink.textContent = shopify ? 'reservation terms' : 'reservation terms, refund policy and privacy notice';
   consent.append(policyLink);
   if (shopify) {
-    for (const [label, path] of [['refund policy', 'refund-policy'], ['privacy notice', 'privacy-policy']]) {
-      const a = document.createElement('a'); a.textContent = label; a.href = `https://cr1bpi-qf.myshopify.com/policies/${path}`;
+    for (const [label, path] of [['refund policy', 'reservation-refunds.html'], ['privacy notice', 'privacy.html']]) {
+      const a = document.createElement('a'); a.textContent = label; a.href = path;
       a.target = '_blank'; a.rel = 'noopener'; consent.append(document.createTextNode(', '), a);
     }
   }
@@ -51,7 +51,7 @@ export function installReservationPayments({sec, form, selection, navigate = url
   review.querySelector(':scope > .rd-small').textContent = 'Final pricing, specifications and the Buy or Lease agreement are confirmed separately.';
   const policies = form.querySelector('.rd-policies'); policies.replaceChildren();
   const policyTargets = shopify
-    ? [['Agreement', 'https://cr1bpi-qf.myshopify.com/policies/terms-of-service'], ['Refunds', 'https://cr1bpi-qf.myshopify.com/policies/refund-policy'], ['Privacy', 'https://cr1bpi-qf.myshopify.com/policies/privacy-policy']]
+    ? [['Agreement', 'reservation-agreement.html'], ['Refunds', 'reservation-refunds.html'], ['Privacy', 'privacy.html']]
     : [['Agreement', 'payments/reservation.html#agreement'], ['Refunds', 'payments/reservation.html#refunds'], ['Privacy', 'payments/reservation.html#privacy'], ['Help', 'payments/reservation.html#help']];
   for (const [label, href] of policyTargets) {
     const a = document.createElement('a'); a.href = href; a.textContent = label;
@@ -64,7 +64,7 @@ export function installReservationPayments({sec, form, selection, navigate = url
   }
   function renderOrder() {
     const {size, plan, exteriorPreview} = checkoutChoice();
-    const entries = [['Trailer', `${size} ft`], ['Exterior preview', EXTERIOR_PREVIEWS[exteriorPreview]], ['Plan', plan === 'buy' ? 'Buy · 75% profit share' : '$0 lease · 25% profit share'],
+    const entries = [['Trailer', `${size} ft`], ['Exterior preview', EXTERIOR_PREVIEWS[exteriorPreview]], ['Plan', plan === 'buy' ? `Buy ${form.querySelector('[data-buy-price]')?.textContent.trim() || ''} · 75% profit share`.replace('Buy  ·', 'Buy ·') : '$0 lease · 25% profit share'],
       ['Reservation deposit', '$100 USD · fully refundable'], ['Tax', 'Applicable tax, if any, calculated at checkout'], ['Payment', test ? 'Stripe test checkout · no real charge' : 'One-time deposit · no automatic balance charge']];
     form.querySelector('[data-order]').replaceChildren(...entries.map(([label, value]) => {
       const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');

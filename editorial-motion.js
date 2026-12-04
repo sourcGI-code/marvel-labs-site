@@ -101,8 +101,7 @@ export function createEditorialMotion() {
   sections.forEach(section => section.querySelectorAll('h1,h2,h3').forEach(prepareTitle));
   let active = null, detail = false, previousIndex = 0;
   // The entrance animation hides text and slides it in. When the page's HTML has already painted that text (a slow first
-  // visit runs the scripts a second or more after the text appears), it would vanish and come back: owner 10-24, "a flash
-  // only one time". Only animate the entrance when the text has not been painted yet.
+  // visit runs the scripts a second or more after the text appears), it would vanish and come back: owner 10-24, […]. Only animate the entrance when the text has not been painted yet.
   const fcp = performance.getEntriesByType('paint').find(entry => entry.name === 'first-contentful-paint');
   const entrance = !fcp || performance.now() - fcp.startTime < 60;
   let previousShown = false;
@@ -116,7 +115,7 @@ export function createEditorialMotion() {
       if (active) for (const el of [...running.keys()]) if (active.contains(el)) cancel(el);
       active = next; previousIndex = index; detail = next.classList.contains('scene-detail');
       const first = !previousShown; previousShown = true;
-      // Owner 10-25: "the text on the first intro moves up and down": the hero (#top) text never slides in or drifts.
+      // Owner 10-25: […]: the hero (#top) text never slides in or drifts.
       if ((!first || entrance) && next.id !== 'top') {
         next.querySelectorAll('h1,h2,h3').forEach(el => revealTitle(el, {direction}));
         const key = next.id || 'footer';

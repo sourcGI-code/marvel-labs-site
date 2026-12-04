@@ -1,0 +1,30 @@
+/* 11-28 owner: […].
+   Step 1 shows only size, plan, the $100 due today and the button; every term, tax and agreement line stays on the
+   Review step (before payment). */
+.rv-rail [data-panel="configure"] .rv-card small,
+.rv-rail [data-panel="configure"] .rv-price,
+.rv-rail [data-panel="configure"] .rv-fine,
+.rv-rail [data-panel="configure"] .rd-finish,
+.rv-rail [data-panel="configure"] .rv-summary,
+.rv-rail [data-panel="configure"] .rd-small{display:none!important}
+.rv-rail [data-panel="configure"] .rv-plan small{display:block!important}
+.rv-rail:has([data-panel="configure"]:not([hidden])) .rv-pay-note{display:none!important}
+
+/* 11-28 owner: […]: one short line under the
+   deposit, and every term (same wording) under […], closed until asked for */
+.rv-terms{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--muted,#9aa6a9)}
+.rv-terms summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:6px;color:var(--ink,#e9eef0);text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.3)}
+.rv-terms summary::-webkit-details-marker{display:none}
+.rv-terms summary::after{content:"+";font-size:14px;line-height:1;color:var(--accent,#45d4e6)}
+.rv-terms[open] summary::after{content:"\2212"}
+.rv-terms dl{margin:10px 0 0;max-height:170px;overflow:auto;padding-right:6px}
+.rv-terms dt{margin:8px 0 2px;font-weight:700;color:var(--ink,#e9eef0)}
+.rv-terms dd{margin:0}
+
+@media (min-width:861px){
+ /* desktop: the terms open as a card beside the panel (over the dark picture), so the button never moves */
+ .rv-terms{position:relative}
+ .rv-terms dl{position:absolute;left:calc(100% + 38px);bottom:-8px;width:min(380px,32vw);max-height:min(62vh,520px);margin:0;
+  padding:16px 20px 18px;background:rgba(8,12,14,.96);border:1px solid rgba(69,212,230,.35);z-index:30;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+ .rv-terms dt:first-child{margin-top:0}
+}

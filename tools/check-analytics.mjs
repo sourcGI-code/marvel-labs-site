@@ -93,7 +93,7 @@ test('both pricing links and reservation navigation are tracked without changing
   for(const size of ['16','20']){
     const link=f.doc.querySelector(`[data-analytics-event="price_${size}_click"]`);
     link.addEventListener('click',e=>e.preventDefault());link.click();
-    assert.equal(link.href,'https://marvellabs.shop/reserve.html');
+    assert.equal(link.href,'https://marvellabs.shop/reserve.html?size='+size);   // each pricing link opens its own size (12-02)
   }
   assert.deepEqual(f.events(),['price_16_click','reserve_click','price_20_click','reserve_click']);
   assert.ok(tags(f).some(a=>a[1]==='reserve_cta_section'&&a[2]==='story'));f.win.close();
@@ -118,6 +118,20 @@ test('reservation funnel records review and validated checkout handoff, never a 
     assert.ok(!f.events().some(e=>/purchase|paid|complete/.test(e)));
     assert.ok(tags(f).some(a=>a[1]==='trailer_size'&&a[2]==='20'));
   }finally{Object.assign(globalThis,previous);f.win.close();}
+});
+test('the open prompt is announced on <html> and withdrawn the moment the visitor answers',()=>{
+  // reserve-screen.css ends the reservation screen above the prompt while data-analytics-prompt="open" is set.
+  const f=page();installSiteAnalytics(f.win,project);const root=f.doc.documentElement;
+  assert.equal(root.getAttribute('data-analytics-prompt'),'open');
+  f.choose('declined');
+  assert.equal(root.hasAttribute('data-analytics-prompt'),false);
+  assert.equal(root.style.getPropertyValue('--marvel-consent-room'),'');
+  f.doc.querySelector('#marvel-analytics-settings').shadowRoot.querySelector('button').click();
+  assert.equal(root.getAttribute('data-analytics-prompt'),'open');
+  f.choose('accepted');assert.equal(root.hasAttribute('data-analytics-prompt'),false);
+  const saved=page({consent:'declined'});installSiteAnalytics(saved.win,project);
+  assert.equal(saved.doc.documentElement.hasAttribute('data-analytics-prompt'),false);
+  f.win.close();saved.win.close();
 });
 test('production markup contains one analytics entry and preserves masking for dynamic chat',async()=>{
   for(const name of ['index.html','reserve.html','contact.html']){

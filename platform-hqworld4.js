@@ -3,7 +3,7 @@ import {DELIVERY_END,cargoProgress} from './intro-timing.js?v=1';
 import {createRecordedScene} from './recorded-scene-hqworld4.js?v=frozenfix-20261124';
 import {createOpeningFilm,filmPose,filmDuration} from './opening-film-hqworld4.js?v=frozenfix-20261124';
 import {loadFilmSources} from './film-sources-hqworld4.js?v=workday-hd-20261122';
-import {createArrivalReveal} from './arrival-reveal.js?v=6';
+import {createArrivalReveal} from './arrival-reveal.js?v=center1';
 import {createScrollMotion} from './scroll-motion.js';
 import {setAnimatedTitle,revealDetails} from './editorial-motion.js?v=stable-slides-v1';
 const clamp=v=>Math.max(0,Math.min(1,v));
@@ -58,6 +58,7 @@ export async function createPlatform(canvas,{readProgress,writeProgress,isActive
  document.fonts?.ready.then(()=>{windowKey='';request();});
  function revealWhen(el,hidden){const entering=el.hidden&&!hidden;el.hidden=hidden;if(entering)revealDetails(el.id==='capacity-labels'?el.querySelectorAll('strong,span'):el.children,{delay:0});}
  function draw(){
+  if(p>.25)p=.25;   // 11-27 owner: scrolling down from the intro's end goes to the next section, never into the 16 ft film
   if(recorded){liveReady=recorded.ready;if(recorded.failed&&!liveReady){liveError=true;$('platform-status').textContent='The trailer film could not load. Refresh to try again.';}}
   const continuation=p>.25+1e-6,t=cargoProgress(p),pose=filmPose(clamp(p/.25));
   if(!auto)film.seek(p/.25);
@@ -121,7 +122,7 @@ export async function createPlatform(canvas,{readProgress,writeProgress,isActive
   }
   text('hero-count',continuation&&t>=15/18?'02 / 02':'01 / 02');
   text('hero-step',continuation?(t>=14.4/18?'TWO SIZES · ONE FACTORY':'THE 16 FT ARRIVES'):'THE 20 FT ARRIVES');
-  text('platform-invitation',auto?'THE PLATFORM ARRIVES':p<.25?'SCROLL TO REVEAL ↓':'SCROLL TO CONTINUE ↓');
+  text('platform-invitation','SCROLL TO EXPLORE ↓');
   previousP=p;
  }
  function tick(time){frame=0;
@@ -153,7 +154,7 @@ export async function createPlatform(canvas,{readProgress,writeProgress,isActive
  const api={async preparePlayback({progress=readProgress(),signal,reverse=false}={}){
   stop();
   // The final scroll interval holds the delivery frame. Play there replays the intro.
-  if(!reverse&&progress>=DELIVERY_END-1e-6){progress=0;writeProgress(0);}
+  if(!reverse&&progress>=.25-1e-6){progress=0;writeProgress(0);}   // 11-27: the hero ends with the intro; Play there replays it
   pinPlayback(progress);
   // Scrolling back plays each film's reversed copy (scene-playback.js); at the hand-off frame the
   // rewind continues in the opening film. Without a copy the caller seeks frame by frame instead.

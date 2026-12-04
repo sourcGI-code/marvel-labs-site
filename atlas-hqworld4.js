@@ -149,7 +149,7 @@ addEventListener('scroll',requestUpdate,{passive:true});addEventListener('resize
 installDisplayFramework({stage,refresh:update});
 if(official)import('./hero-frame-hqworld4.js?v=workday-hd-20261122').then(m=>m.installHeroFrame()).catch(e=>console.warn('Hero framing unavailable.',e.message));
 // Main site: third gesture unlocks fast scrubbing; release resumes normal playback. Archives retain their original controller.
-if(manualPlayback&&official&&playback)import(document.body.dataset.scrollBehavior==='continuous-after-third'?'./continuous-scroll.js?v=distance-20261125':document.body.dataset.fastSectionSkip==='true'?'./three-step-scroll.js?v=interactive-phone-v1':'./beat-scroll-hqworld4.js?v=workday-hd-20261122').then(m=>m.installBeatScroll({stage,tracks,playback,getActive:()=>tracks.find(state=>state.track.id===document.body.dataset.activeScene),readProgress:state=>stage.progress(state.track)})).catch(e=>console.warn('Beat scrolling unavailable.',e.message));
+if(manualPlayback&&official&&playback)import(document.body.dataset.scrollBehavior==='continuous-after-third'?'./continuous-scroll.js?v=autoplay-20261203a':document.body.dataset.fastSectionSkip==='true'?'./three-step-scroll.js?v=interactive-phone-v1':'./beat-scroll-hqworld4.js?v=workday-hd-20261122').then(m=>m.installBeatScroll({stage,tracks,playback,getActive:()=>tracks.find(state=>state.track.id===document.body.dataset.activeScene),readProgress:state=>stage.progress(state.track)})).catch(e=>console.warn('Beat scrolling unavailable.',e.message));
 async function loadTrailer(state,canvas,single=false){
  if(!state)return;
  if(official){
@@ -165,7 +165,7 @@ async function loadTrailer(state,canvas,single=false){
      stage.seekProgress(state.track,at,{refresh:true});
     }
    }
-   const view=single?await (await import('./official-journey-hqworld4.js?v=frozenfix-20261124')).createOfficialJourney($(canvas),{readProgress:()=>stage.progress(state.track),paused}):await (await import('./platform-hqworld4.js?v=frozenfix-20261124')).createPlatform($(canvas),{readProgress:()=>stage.progress(state.track),writeProgress:p=>stage.seekProgress(state.track,p),isActive:()=>stage.visible(state.track),paused});
+   const view=single?await (await import('./official-journey-hqworld4.js?v=caption-20261202e')).createOfficialJourney($(canvas),{readProgress:()=>stage.progress(state.track),paused}):await (await import('./platform-hqworld4.js?v=frozenfix-20261124')).createPlatform($(canvas),{readProgress:()=>stage.progress(state.track),writeProgress:p=>stage.seekProgress(state.track,p),isActive:()=>stage.visible(state.track),paused});
    scenes.push(view);state.view=view;view.setActive(stage.visible(state.track));view.setProgress(stage.progress(state.track));view.setPalette();view.setPaused(paused);playback?.sync();
    if(!single&&playback)installOpeningAutoplay({state,playback,readProgress:state=>stage.progress(state.track),reduced:reduce});
   }catch(e){state.pin.dataset.renderer='static';const status=$('#platform-status');if(!single&&status){document.documentElement.classList.remove('arrival-quiet');document.querySelectorAll('.masthead,#mobile-menu,#platform-story,.hero-base,#capacity-labels,#capacity-summary,#platform-status').forEach(el=>el.inert=false);document.body.style.setProperty('--opening-mix','0%');status.hidden=false;status.textContent='The trailer preview is unavailable. Explore the layouts and pilot details below.';}console.warn('Showing the trailer still.',e.message);}

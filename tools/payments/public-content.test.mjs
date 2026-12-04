@@ -79,7 +79,10 @@ test('initial reservation HTML agrees with live checkout without requiring JavaS
     assert.doesNotMatch(doc.body.textContent,/CHECKOUT NOT OPEN|checkout is not open|checkout is simulated|\$100 now/i);
     const policies=doc.querySelector('.rd-policies');
     assert.equal(policies.hidden,false);
-    assert.ok([...policies.querySelectorAll('a')].some(a=>a.href==='https://cr1bpi-qf.myshopify.com/policies/terms-of-service'));
+    // The published reserve page opens the site's own reservation agreement; the unpublished variant pages still name the store's copy.
+    const agreement=name==='reserve.html'?['https://marvellabs.shop/reservation-agreement.html']:['https://marvellabs.shop/reservation-agreement.html','https://cr1bpi-qf.myshopify.com/policies/terms-of-service'];
+    assert.ok([...policies.querySelectorAll('a')].some(a=>agreement.includes(a.href)),`${name}: no link to the reservation agreement`);
+    if(name==='reserve.html')assert.doesNotMatch(await read(name),/myshopify\.com\/policies/,'the reserve page must not send a visitor to the store for a policy');
     assert.equal(doc.querySelector('[type="submit"]').disabled,true,'payment cannot run before validation initializes');
   }
 });
@@ -102,14 +105,30 @@ test('old model pages send visitors to the reservation page with that size and k
   for(const size of ['16','20'])assert.ok(home.querySelector(`#sizes a.offer-button[href="reserve.html?size=${size}"]`),`homepage ${size} ft button opens the reservation`);
 });
 
-test('legacy local policies redirect to the current authoritative Shopify policies',async()=>{
-  for(const [page,policy] of [['privacy.html','privacy-policy'],['terms.html','terms-of-service'],['reservation-agreement.html','terms-of-service'],['reservation-refunds.html','refund-policy']]) {
-    const doc=await documentFor(page),url=`https://cr1bpi-qf.myshopify.com/policies/${policy}`;
-    assert.equal(doc.querySelector('link[rel="canonical"]').href,url);
-    assert.equal(doc.querySelector('meta[http-equiv="refresh"]').content,`0;url=${url}`);
-    assert.ok([...doc.querySelectorAll('a')].some(a=>a.href===url));
+test('the legal documents are pages of this site with the store policy wording',async()=>{
+  // 2026-12-02: reservation agreement, refund policy and privacy policy are the site's own pages (tools: the
+  // generator keeps the store's wording word for word; only the contact address differs). terms.html forwards.
+  for(const [page,policy,heading] of [['privacy.html','privacy-policy','Privacy policy'],['reservation-agreement.html','terms-of-service','Reservation agreement'],['reservation-refunds.html','refund-policy','Refund policy']]) {
+    const html=await read(page),doc=await documentFor(page);
+    assert.equal(doc.querySelector('link[rel="canonical"]').href,`https://marvellabs.shop/${page}`,`${page} is its own canonical address`);
+    assert.equal(doc.querySelector('meta[http-equiv="refresh"]'),null,`${page} must not forward anywhere`);
+    assert.equal(doc.querySelector('meta[name="robots"]'),null,`${page} is indexable`);
+    assert.equal(doc.querySelectorAll('h1').length,1);
+    assert.equal(doc.querySelector('h1').textContent,heading);
+    assert.ok(doc.querySelector('.legal-body').textContent.trim().length>300,`${page} carries the policy text itself`);
+    assert.ok([...doc.querySelectorAll('a')].some(a=>a.href===`https://cr1bpi-qf.myshopify.com/policies/${policy}`),`${page} names the store's copy of the same policy`);
+    assert.match(html,/hello@marvellabs\.com/);
+    assert.doesNotMatch(html,/jaxon@/,`${page} uses the site's shared address`);
+    assert.equal(doc.querySelectorAll('script[src]').length,0,`${page} loads no marketing or analytics script`);
     assert.doesNotMatch(doc.body.textContent,/No payment processor|checkout is simulated|No funds are collected/i);
   }
+  const terms=await documentFor('terms.html');
+  assert.equal(terms.querySelector('meta[http-equiv="refresh"]').content,'0;url=reservation-agreement.html');
+  assert.equal(terms.querySelector('link[rel="canonical"]').href,'https://marvellabs.shop/reservation-agreement.html');
+  assert.match(terms.querySelector('meta[name="robots"]').content,/noindex/);
+  const sitemap=await read('sitemap.xml');
+  for(const page of ['reservation-agreement.html','reservation-refunds.html','privacy.html'])assert.match(sitemap,new RegExp(`<loc>https://marvellabs\\.shop/${page.replace('.','\\.')}</loc>`),`${page} is in the sitemap`);
+  assert.doesNotMatch(sitemap,/terms\.html/);
 });
 
 test('all size and plan deep links select the intended live form and review',async()=>{

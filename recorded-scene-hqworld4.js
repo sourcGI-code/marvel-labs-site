@@ -19,7 +19,7 @@ function yardTrack(track,frame){
   origin:()=>{const [x,y]=mix(seg.origin[i],seg.origin[j]);return {x,y};},cover:seg.cover[k<.5?i:j]};
 }
 const boundsOf=points=>{let x0=Infinity,y0=Infinity,x1=-Infinity,y1=-Infinity;for(const v of points){if(v.x<x0)x0=v.x;if(v.y<y0)y0=v.y;if(v.x>x1)x1=v.x;if(v.y>y1)y1=v.y;}return {x:x0,y:y0,width:x1-x0,height:y1-y0};};
-// 10-30 owner: the drive-by auto quote must "act like live camera recognition": the box draws itself, the measurements
+// 10-30 owner: the drive-by auto quote must […]: the box draws itself, the measurements
 // count up, the estimate comes last. Each house gets a scan clock that is a pure function of the film frame (scrubbing
 // back undraws it): it starts when the house's box is first well framed, houses are read one at a time in route order,
 // and it runs for 48-96 frames or until the house leaves the frame. Built once per film from the timeline's samples
@@ -215,7 +215,7 @@ export async function createRecordedScene(canvas,{name,onChange=()=>{},maxSecond
   video.removeAttribute('poster');video.pause();
   if(isStillOnly(reduced.matches,navigator.connection))video.removeAttribute('src');else video.src=mediaURL;
   video.load();
-  try{const response=await fetch(`${base}.json?v=${revision}`,{signal:controller.signal});if(!response.ok)throw Error('Film timeline unavailable');const data=await response.json();if(current!==generation)return;metadata=data;video.dataset.filmDuration=String(data.playbackDuration??data.duration);routeScan=routeScanSchedule(data);framing=filmFraming(filmSource.base,kind,data);capFraming();loadStill();requestSeek();changed();}
+  try{const response=await fetch(`${base}.json?v=${revision}`,{signal:controller.signal});if(!response.ok)throw Error('Film timeline unavailable');const data=await response.json();if(current!==generation)return;metadata=data;video.dataset.steps=(data.stills||[]).map(x=>x.start).join(',');video.dataset.filmDuration=String(data.playbackDuration??data.duration);routeScan=routeScanSchedule(data);framing=filmFraming(filmSource.base,kind,data);capFraming();loadStill();requestSeek();changed();}
   catch(error){if(current===generation&&error.name!=='AbortError'){failed=true;changed();}}
   finally{loading--;}
  }

@@ -1,7 +1,7 @@
 import {createRouteQuotes} from './route-quotes.js?v=yard-coverage-v1';
 import {createRecordedScene} from './recorded-scene-hqworld4.js?v=frozenfix-20261124';
 const workflowStops=[0,.16,.34,.46,.58,1380/1919];
-import {createVisionOverlay,createScanOverlay} from './vision-overlay.js?v=phone-fixes-20261120';
+import {createVisionOverlay,createScanOverlay} from './vision-overlay.js?v=desk-20261202b';
 import {createScrollMotion} from './scroll-motion.js';
 import {setAnimatedTitle,revealTitle,revealDetails} from './editorial-motion.js?v=stable-slides-v1';
 const clamp=v=>Math.max(0,Math.min(1,v));
@@ -26,10 +26,10 @@ export async function createOfficialJourney(canvas,{readProgress,paused}){
  function pinPlayback(value){p=motion.snap(value);playbackTarget={value,read:readProgress()};request();}
  const captions=[
   // #tour-count carries the chapter number ("0n / 05"); the kickers are labels only.
-  ['UNLOAD · REAR EQUIPMENT BAY','Your mowers<br><em>ride in the back.</em>','Drop the ramp and roll out. Your zero-turn and trimmers ride in the rear bay like any equipment trailer. The factory stays sealed up front.','THE WORKING DAY','Haul → measure → quote → mow → make'],
+  ['UNLOAD · REAR EQUIPMENT BAY','Your mowers<br><em>ride in the back.</em>','Drop the ramp and roll out. Your zero-turn and trimmers ride in the rear bay like any landscape trailer. The factory stays sealed up front.','THE WORKING DAY','Haul → measure → quote → mow → make'],
   ['CAMERAS MEASURE THE YARD','Cameras measure.<br><em>You set the price.</em>','The trailer’s cameras measure the lawn, edging, hedges, beds and tree rings, so every estimate starts from real numbers, not a guess.','CONCEPT DEMONSTRATION','Measured before you price'],
-  ['RTK · SURVEY-GRADE GPS','Every measurement<br><em>pinned to the lot.</em>','Survey-grade GPS (RTK) pins every measurement to the property, so it lines up again on your next visit.','CONCEPT DEMONSTRATION','Ready for the next visit'],
-  ['AUTO QUOTE · YOU APPROVE IT','Measurements in.<br><em>Quote drafted.</em>','The app turns the measurements into a price and a draft email that shows the customer their yard before and after. Nothing is sent until you approve it.','DEMONSTRATION ONLY','No email is sent'],
+  ['SURVEY-GRADE GPS','Measure once.<br><em>It’s there next visit.</em>','Survey-grade GPS pins every measurement to the property, so it lines up again on your next visit.','CONCEPT DEMONSTRATION','Ready for the next visit'],
+  ['AUTO QUOTE · YOU APPROVE IT','Measurements in.<br><em>Quote drafted.</em>','The app turns the measurements into a price and a draft email that shows your customer their yard, before and after. Nothing sends until you approve it.','DEMONSTRATION ONLY','No email is sent'],
   ['MOW & BAG THE CLIPPINGS','Mow like always.<br><em>Bag the clippings.</em>','Bag the clippings as you go. Which grass the factory accepts, and how reliably it produces, are still being tested.','FOR YOUR BUSINESS','Your mowing income, plus your share of profit on products sold'],
 
  ];
@@ -42,7 +42,7 @@ export async function createOfficialJourney(canvas,{readProgress,paused}){
  const possibilities=['GRASS IN · PRODUCT OUT','Grass goes in.<br><em>Sinks come out.</em>','','',''];
  // How it works (owner 10-26): after the product comes out, a drop-off run to the post office, then the next job.
  const deliveryCaptions={
-  A:['DROP IT OFF · THE UPS STORE','On your route.<br><em>No extra trip.</em>','Close up and drive on. The boxed sink rides along to The UPS Store on your way to the next job.','',''],
+  A:['DROP IT OFF · THE UPS STORE','On your route.<br><em>No extra trip.</em>','Close up and drive on. The plan: the sink rides to The UPS Store on your way to the next job.','',''],
   B1:['AT THE UPS STORE','Hatch open.<br><em>Sink out.</em>','Park at The UPS Store, open the side hatch and lift out the boxed sink, packed and ready to ship.','',''],
   B2:['HAND IT OVER','Into the store.<br><em>Onto the counter.</em>','Carry it in and set it on the counter. It ships from here.','',''],
   B3:['MARVEL CREW APP','Dropped off.<br><em>Counted in your earnings.</em>','Tap Confirm and the drop-off lands in the Marvel Crew app, added to today’s earnings. Example data; live carrier tracking isn’t shown.','',''],
@@ -64,8 +64,7 @@ export async function createOfficialJourney(canvas,{readProgress,paused}){
   if(captionKey!==lastCaption){
    const direction=p<lastP?-1:1;
    $('tour-kicker').textContent=tag;setAnimatedTitle($('tour-title'),title,{direction});$('tour-copy').textContent=copy;$('tour-copy').hidden=!copy;
-   // How it works, job first (owner 11-21: "starting a job first with driving to the destination, last should be the packaged
-   // box being taken to ups"): the five job chapters 01-05 (the drive-by belongs to 01), grass in 06, the drop-off 07.
+   // How it works, job first (owner 11-21: […]): the five job chapters 01-05 (the drive-by belongs to 01), grass in 06, the drop-off 07.
    const how=!!document.body.dataset.fieldLeadFrames,chapter=how?(operatorActive?5:delivery?6:routeActive?0:i):operatorActive?4:i;
    $('tour-count').textContent=`0${chapter+1} / 0${how?7:5}`;$('tour-spec').hidden=!key;document.querySelector('#tour-spec dt').textContent=key;document.querySelector('#tour-spec dd').textContent=value;
    document.querySelectorAll('.tour-chapters li').forEach((el,index)=>{if(index===chapter)el.setAttribute('aria-current','step');else el.removeAttribute('aria-current');});

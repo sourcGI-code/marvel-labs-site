@@ -1,18 +1,19 @@
 // Scrolling builds speed; continued input can move through play, boost and fast
 // travel without requiring artificial pauses between wheel gestures. Releasing
 // drops the accumulated boost and resumes normal playback at the current frame.
-// Touch (owner 11-20: "a little scroll like nudges the animation and that sucks for
-// people who dont use the whole screen to scroll"): a swipe sets the speed from how
+// Touch (owner 11-20: […]): a swipe sets the speed from how
 // FAST the finger moves, not how far, and the film or the text panel keeps coasting
 // after the finger lifts, the way an ordinary page does after a flick.
-// Distance (owner 11-25, laptop and phone: "if I want to scroll like even a little bit it jitters the animation, it seems
-// to hold onto the distance of the scroll and so if I short scroll it doesnt work"): a scroll now moves a film by the
+// Distance (owner 11-25, laptop and phone: […]): a scroll now moves a film by the
 // scroll's own length, both ways, and the film stops on that frame. Before, any forward input started the film and it
 // played on to the end of the chapter; the third gesture switched every later scroll to a fast mode for good; and the
 // speed jumped 1x -> 1.9x -> 8x -> 1x as those modes changed. Now the film's speed follows the distance still to go
 // (so it tracks a steady scroll without stopping between packets) and eases out when the scroll ends. A phone flick
 // adds the momentum a normal page would get, so a quick short flick still carries the film (owner 11-20).
 import {DELIVERY_END} from './intro-timing.js?v=1';
+// 11-27 owner, at the end of the intro (headline + buttons): […] -> the hero
+// is the intro alone: a scroll at its end slides to the next section; the 16 ft film is no longer a hero chapter.
+const HERO_END=.25;
 
 export function installBeatScroll({stage,playback,getActive,readProgress}) {
   const params=new URLSearchParams(location.search);
@@ -20,8 +21,8 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
   const reduced=matchMedia('(prefers-reduced-motion: reduce)'),body=document.body;
   const touchFirst=matchMedia('(hover:none) and (pointer:coarse)');
   const QUIET_MS=350,RELEASE_MS=220,PHASE_MS=80;
-  const MAX_RATE=8;
-  // Wheel and trackpad scrolling back (owner 11-21: "scrolling up doesnt work that well"): each 100 px (one notch)
+  const MAX_RATE=4;   // 11-25: 8x outran the decoder on the 60 fps films (frames dropped = glitchy)
+  // Wheel and trackpad scrolling back (owner 11-21: […]): each 100 px (one notch)
   // takes the film back REWIND_PER_NOTCH seconds, and the rewind runs until it reaches that frame, at the speed that
   // covers the distance in about FOLLOW_S seconds. Before, the rewind stopped 220 ms after the last notch, which
   // cancelled the reversed copy while it was still seeking into place (about 0.6 s): 1-3 notches did nothing and
@@ -30,11 +31,30 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
   // The same distance forward (11-25). Touch: film seconds per px of finger travel, and a flick's momentum = its
   // finger speed (px/ms) x MOMENTUM_MS more px, about what a phone page coasts after the same flick.
   const WHEEL_SECONDS_PER_PX=REWIND_PER_NOTCH/100,TOUCH_SECONDS_PER_PX=.01,MOMENTUM_MS=500;
-  // How closely the film follows the scroll (owner 11-25, after the first distance version: "scrolling up is a problem"):
+  // 11-28 owner: […] (film step per notch kept at the original 1.5 s)
+  const WHEEL_FORWARD_PER_PX=REWIND_PER_NOTCH/100;   // 11-28: back to the original step (the cruise sets the pace)
+  const perPx=(source,direction)=>source?.touch?TOUCH_SECONDS_PER_PX:direction>0?WHEEL_FORWARD_PER_PX:WHEEL_SECONDS_PER_PX;
+  // ...and a section only changes after a deliberate scroll (about 2-3 notches), never on one nudge, and one wheel or
+  // trackpad gesture changes at most one section: the rest of that gesture (including a trackpad's coast) is used up.
+  const SWITCH_PX=220,SWITCH_IDLE_MS=2500;let switchAcc=0,switchKey='',switchDir=0,switchAt=0;
+  function readyToSwitch(chapter,px,source){
+    if(source?.touch||!source)return true;
+    const d=Math.sign(px);
+    const now=performance.now();
+    if(switchKey!==chapter.key||switchDir!==d||now-switchAt>SWITCH_IDLE_MS){switchAcc=0;switchKey=chapter.key;switchDir=d;}
+    switchAt=now;switchAcc+=Math.abs(px);
+    if(switchAcc<SWITCH_PX)return false;
+    switchAcc=0;return true;
+  }
+  // How closely the film follows the scroll (owner 11-25, after the first distance version: […]):
   // with .45 s and a .25x floor every scroll ended in about a second of choppy slow motion (a 30 fps film at .25x shows a
   // new picture every 133 ms) and the film went on moving well after the scroll stopped. Now it settles about 0.3 s
   // after the last packet and never drops below half speed.
-  const FOLLOW_S=.15,MIN_RATE=.5;
+  const FOLLOW_S=.15,MIN_RATE=1;
+  // 11-25 evening (owner: […]): never slower than normal speed (at .5x a film showed half its frames: choppy), the speed
+  // eases between values instead of jumping (RAMP_S), and when a forward scroll ends the film plays on at 1x to the next
+  // step of the story (intro end, the 16 ft beat, each See it work step) and stops there: cruise().
+  const RAMP_S=.12;let rampAt=0;
   let drive=null,driveFrame=0;   // a film heading for the frame the scroll asked for: {key, target (film s), direction, free}
   // Speed = distance left / FOLLOW_S: a steady scroll keeps the film moving at the scroll's pace without reaching
   // its stop (no pause and restart between packets), and when the scroll ends it slows and stops on that frame.
@@ -45,17 +65,20 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
     const chapter=current(),state=playback.inspect();
     if(chapter?.key!==drive.key||state.mode==='paused'){endDrive();return;}
     const at=filmClock(chapter).time(stage.progress(chapter.section)),left=drive.direction*(drive.target-at);
-    rate=Math.min(MAX_RATE,Math.max(drive.free?1:MIN_RATE,left/FOLLOW_S));playback.setRate(rate);mark();
+    // back: a calmer follow (owner wants an unglitchy pace; a 2-notch rewind ran at 4x)
+    const want=drive.cruise?1:drive.direction<0?Math.min(2.5,Math.max(MIN_RATE,left/.35)):Math.min(MAX_RATE,Math.max(MIN_RATE,left/FOLLOW_S)),now=performance.now();
+    const dt=rampAt?Math.min(.1,(now-rampAt)/1000):1/60;rampAt=now;
+    rate+=(want-rate)*(1-Math.exp(-dt/RAMP_S));if(Math.abs(want-rate)<.01)rate=want;playback.setRate(rate);mark();
     driveFrame=requestAnimationFrame(steer);
   }
-  function endDrive() {drive=null;cancelAnimationFrame(driveFrame);driveFrame=0;rate=1;playback.setRate(1);mark();}
+  function endDrive() {rampAt=0;drive=null;cancelAnimationFrame(driveFrame);driveFrame=0;rate=1;playback.setRate(1);mark();}
   // Move the film px of scroll (sign = direction). False when it cannot play there (caller falls back to seeking).
   function travel(px,source) {
     const chapter=current(),direction=Math.sign(px),clock=filmClock(chapter);
     const at=clock.time(stage.progress(chapter.section)),state=playback.inspect();
     const moving=state.mode!=='paused'&&!!state.reverse===(direction<0);
-    const same=moving&&drive?.key===chapter.key&&drive.direction===direction;
-    const per=source?.touch?TOUCH_SECONDS_PER_PX:WHEEL_SECONDS_PER_PX;
+    const same=moving&&drive?.key===chapter.key&&drive.direction===direction&&!drive.cruise;   // a new scroll during a cruise counts from here
+    const per=perPx(source,direction);
     const target=Math.max(clock.time(chapter.start),Math.min(clock.time(chapter.end),(same?drive.target:at)+px*per));
     const stop=clock.progress(target);
     let free=false;
@@ -64,9 +87,10 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
       if(direction>0)free=!playback.extendTo(stop)&&(same?drive.free:true);
       else playback.retarget?.(stop);
     }else if(!(direction>0?playback.playTo(stop):playback.rewindTo(stop)))return Math.abs(target-at)<1e-3;
+    const wasMoving=moving&&drive?.key===chapter.key;
     drive={key:chapter.key,target,direction,free};
-    // The starting speed now (steer refines it every frame): a film that is still starting picks it up as it plays.
-    rate=Math.min(MAX_RATE,Math.max(free?1:MIN_RATE,Math.abs(target-at)/FOLLOW_S));playback.setRate(rate);
+    // The starting speed (steer eases it every frame): a film already moving keeps its speed and eases from there.
+    if(!wasMoving){rate=1;rampAt=0;}playback.setRate(rate);
     if(!driveFrame)driveFrame=requestAnimationFrame(steer);
     mark();return true;
   }
@@ -78,7 +102,7 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
   body.dataset.beatScroll='1';
   const sections=()=>[...document.querySelectorAll('main > section, body > .site-footer')];
   const chapters=()=>sections().map(section=>({section,start:section.id==='top'||section.id==='inside'?0:.15,
-    end:section.id==='top'?DELIVERY_END:1,kind:['top','inside'].includes(section.id)?'film':'reading',key:section.id||'footer'}));
+    end:section.id==='top'?HERO_END:1,kind:['top','inside'].includes(section.id)?'film':'reading',key:section.id||'footer'}));
   const current=()=>chapters().find(c=>c.key===body.dataset.activeScene)||chapters()[0];
   function mark() {
     body.dataset.scrollSpeed=rate.toFixed(2);
@@ -125,7 +149,7 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
       // Start at the finished scene's edge: its final film frame holds while
       // the next complete section travels upward, with no extra title drift.
       const reverse=sections().indexOf(target.section)<sections().indexOf(source.section);
-      stage.seekProgress(source.section,reverse?0:1);
+      stage.seekProgress(source.section,reverse?0:source.key==='top'?source.end:1);   // the intro's last frame, not the 16 ft film's
       const ticket={target};handoff=ticket;body.dataset.sectionTransition='true';
       stage.transitionTo(target.section,at).then(done=>{if(handoff!==ticket)return;handoff=null;delete body.dataset.sectionTransition;mark();if(done)releaseSoon();});
     }else stage.seekProgress(target.section,at);
@@ -135,7 +159,7 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
   const duration=(video,fallback)=>{const own=Number(video?.dataset?.filmDuration);return own>0?own:Number.isFinite(video?.duration)&&video.duration>0?video.duration:fallback;};
   function filmClock(chapter) {
     if(chapter.key==='top'){
-      const opening=duration(document.querySelector('video.opening-film'),10)/(5/7);
+      const opening=duration(document.querySelector('video.opening-film'),10);   // 11-25: the opening plays at 1x (scene-playback baseRate)
       const delivery=duration(chapter.section.querySelector('video.recorded-scene'),18);
       return {
         total:opening+delivery,
@@ -151,10 +175,26 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
     if(handoff){releaseTimer=setTimeout(release,100);return;}
     // A film still heading for the frame the scroll asked for gets there by itself and stops (11-25: nothing plays
     // on after the scroll ends).
-    if(drive||scrubbing&&follow){mark();return;}
+    // 11-28: the cruise stays (owner: […])
+    if(drive||scrubbing&&follow){if(drive&&drive.direction>0&&!drive.cruise)cruise();mark();return;}
     // A finger resting on the screen keeps a seeking fallback where it is.
     if(touch?.used||heldKey){if(!scrubbing){rate=1;playback.setRate(1);mark();}return;}
     cancelAnimationFrame(scrollFrame);scrollFrame=0;follow=null;scrubbing=false;rate=1;playback.setRate(1);mark();
+  }
+  // The places a released film plays on to (film seconds of the chapter's clock).
+  function stops(chapter,clock) {
+    if(chapter.key==='top'){
+      const opening=clock.time(.25-1e-6),delivery=clock.total-opening;
+      // owner 11-25 21:00: […]: no stop inside a film
+      return [opening];
+    }
+    return [clock.time(chapter.end)];
+  }
+  function cruise() {
+    const chapter=current();drive.cruise=true;
+    if(!chapter||chapter.key!==drive.key)return;
+    const clock=filmClock(chapter),stop=stops(chapter,clock).find(t=>t>drive.target+.35);
+    if(stop!==undefined&&playback.extendTo(clock.progress(stop)))drive.target=stop;
   }
   function releaseSoon() {clearTimeout(releaseTimer);releaseTimer=setTimeout(release,RELEASE_MS);}
   function crossed(source,direction) {
@@ -166,6 +206,7 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
     source.afterCross=(source.afterCross||0)+Math.abs(px);
     // Consume a transition's immediate tail, but let sustained scrolling keep
     // going. A long wheel gesture must not lock the newly entered section.
+    if(!source.touch&&source.at!==undefined)return true;   // 11-28: a wheel/trackpad gesture that changed section is used up
     if(performance.now()-source.crossedAt<300||source.afterCross<160)return true;
     source.crossed=false;return false;
   }
@@ -211,6 +252,7 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
     const chapter=current();if(!chapter)return;
     const direction=Math.sign(px),p=stage.progress(chapter.section);
     if(chapter.kind==='reading'||(direction>0?p>=chapter.end-.0001:p<=chapter.start+.0001)){
+      if(direction>0&&!readyToSwitch(chapter,px,source)){releaseSoon();return;}
       if(move(nextFrom(chapter,direction),direction<0))crossed(source,direction);
       releaseSoon();return;
     }
@@ -233,7 +275,7 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
         const clock=filmClock(chapter),position=clock.time(stage.progress(chapter.section));
         follow={chapter,clock,position,target:position,at:performance.now()};
       }
-      const per=source?.touch?TOUCH_SECONDS_PER_PX:WHEEL_SECONDS_PER_PX,clock=follow.clock;
+      const per=perPx(source,Math.sign(px)),clock=follow.clock;
       follow.target=Math.max(clock.time(chapter.start),Math.min(clock.time(chapter.end),follow.target+px*per));
       if(!scrollFrame){follow.at=performance.now();scrollFrame=requestAnimationFrame(flush);}
     }
@@ -271,6 +313,7 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
       if(used>0&&source)source.crossed=false;
     }
     if(remaining>2&&!crossing(source,direction*remaining)){
+      if(direction>0&&!readyToSwitch(chapter,direction*remaining,source))return true;
       if(move(nextFrom(chapter,direction),direction<0))crossed(source,direction);
     }
     return true;
@@ -400,6 +443,31 @@ export function installBeatScroll({stage,playback,getActive,readProgress}) {
     if(touchFirst.matches&&!widthChanged)return;
     touch=null;heldKey=null;halt();
   });
+  // See it work plays by itself (12-03): on arriving at its start the film runs at normal speed to its end. Scrolling
+  // takes over as before: forward speeds it up and it plays on, back rewinds it and it stays there.
+  let autoTimer=0,autoResume=false;
+  function autoplayFilm(tries=0,anywhere=false) {
+    clearTimeout(autoTimer);autoTimer=0;
+    const chapter=current();
+    if(chapter?.key!=='inside'||reduced.matches||document.hidden||params.has('noauto'))return;   // ?noauto: the caption sampler steps the film itself
+    const again=ms=>{if(tries<80)autoTimer=setTimeout(()=>autoplayFilm(tries+1,anywhere),ms);};
+    if(handoff||body.dataset.sectionTransition){again(100);return;}
+    if(drive||scrubbing||touch?.used||heldKey||playback.inspect().mode!=='paused')return;
+    const clock=filmClock(chapter),at=clock.time(stage.progress(chapter.section)),end=clock.time(chapter.end);
+    if(end-at<.35||(!anywhere&&at>.35))return;   // from below, or on a chosen step: the picture stays where it is
+    if(!playback.playTo(chapter.end)){again(250);return;}
+    drive={key:chapter.key,target:end,direction:1,free:true,cruise:true};rate=1;rampAt=0;playback.setRate(1);
+    if(!driveFrame)driveFrame=requestAnimationFrame(steer);mark();
+  }
+  new window.MutationObserver(()=>{
+    clearTimeout(autoTimer);autoTimer=0;autoResume=false;
+    if(body.dataset.activeScene==='inside')autoTimer=setTimeout(autoplayFilm,250);
+  }).observe(body,{attributes:true,attributeFilter:['data-active-scene']});
+  if(body.dataset.activeScene==='inside')autoTimer=setTimeout(autoplayFilm,600);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)autoResume=!!drive?.cruise&&drive.key==='inside';
+    else if(autoResume){autoResume=false;autoTimer=setTimeout(()=>autoplayFilm(0,true),300);}
+  },true);
   const api={request:()=>gesture(1),back:()=>gesture(-1),chapters,current,next:()=>nextFrom(current(),1),
     get rate(){return rate;},get driving(){return drive?{...drive}:null;},
     get scrollSpeed(){return rate;},get coasting(){return coast?.kind||'';},

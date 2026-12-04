@@ -34,7 +34,7 @@ export function createFleetLabelMotion(container, reduced) {
  return {
   update({inFleet, frameReady}) {
    // Seeking/buffering cannot restart an already-visible fleet reveal. A one-frame dip in the split/visibility test
-   // used to drop the cards and replay the pop ("they flash on randomly", owner 10-27): hide only after 300 ms off.
+   // used to drop the cards and replay the pop ([…], owner 10-27): hide only after 300 ms off.
    if (inFleet && (visible || frameReady)) { if (hideTimer) { clearTimeout(hideTimer); hideTimer = 0; } setVisible(true); return; }
    if (!visible || hideTimer) return;
    hideTimer = setTimeout(() => { hideTimer = 0; setVisible(false); }, 300);

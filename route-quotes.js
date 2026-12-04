@@ -1,6 +1,4 @@
-// Drive-by auto quote as live camera recognition (v3 test, Claude 10-30). Owner 10-30: "when it drives by act like its
-// live camera recognition with bounding boxes and details square footage instead of just pricing ... like we did in
-// '04 / 07 UNDERSTAND THE JOB'". As a house comes into view its box draws itself (thin outline, corner brackets, a
+// Drive-by auto quote as live camera recognition (v3 test, Claude 10-30). Owner 10-30: […]. As a house comes into view its box draws itself (thin outline, corner brackets, a
 // reticle that locks, a scan sweep, a confidence tick), then the measured scope counts up line by line (lawn, edging,
 // hedge, beds, tree rings) and the estimate comes last and small. Every value is a pure function of the house's scan
 // clock (property.scan.t, built from the film frame in recorded-scene-hqworld4.js): scrubbing backwards undraws it and
@@ -8,7 +6,7 @@
 // .properties[k].box in canvas px + boxInView; the player scales them to the displayed film); a film without boxes
 // falls back to a frame around the property point. Lawn and edging are the json's area/edges; hedge, beds and tree
 // rings are derived from the house id so each house differs (the selected stop takes the vision chapter's jobs, so
-// the drive-by and "Understand the job" agree). The 10-29 price card and the quoted-history chips are gone.
+// the drive-by and […] agree). The 10-29 price card and the quoted-history chips are gone.
 const NS='http://www.w3.org/2000/svg';
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
 const span=(t,a,b)=>clamp((t-a)/(b-a));
