@@ -101,8 +101,8 @@ test('old model pages send visitors to the reservation page with that size and k
     assert.doesNotMatch(await read(file),/href="trailer-(?:16|20)\.html/,`${file} still links to a removed model page`);
   }
   for(const file of ['sitemap.xml','llms.txt'])assert.doesNotMatch(await read(file),/trailer-(?:16|20)\.html/,file);
-  const home=await documentFor('index.html');
-  for(const size of ['16','20'])assert.ok(home.querySelector(`#sizes a.offer-button[href="reserve.html?size=${size}"]`),`homepage ${size} ft button opens the reservation`);
+  const specs=await documentFor('specs-pricing.html');   // 2026-12-04: the sizes section is its own page
+  for(const size of ['16','20'])assert.ok(specs.querySelector(`#sizes a.offer-button[href="reserve.html?size=${size}"]`),`specs page ${size} ft button opens the reservation`);
 });
 
 test('the legal documents are pages of this site with the store policy wording',async()=>{
@@ -225,7 +225,7 @@ test('cargo loading waits for its chapter while explicit playback and fallback r
 });
 
 test('zero-dollar lease stays separate from the reservation and operating costs',async()=>{
-  for(const file of ['index.html','reserve.html','reservation-help.html']) {
+  for(const file of ['specs-pricing.html','reserve.html','reservation-help.html']) {
     const doc=await documentFor(file),text=doc.body.textContent;
     assert.match(text,/(?:Lease\s*(?:is\s*)?\$0|\$0\s+lease)/i,file);
     assert.match(text,/\$100/,file);
