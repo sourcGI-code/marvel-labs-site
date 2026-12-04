@@ -22,7 +22,7 @@ html[data-flow=phone] #top#top#top #hero-visual{position:relative;inset:auto;ord
 html[data-flow=phone] #top#top#top #hero-visual .snapshot-hero{position:absolute!important;inset:0!important;display:block;width:100%!important;height:100%!important;max-width:none!important;margin:0!important;transform:none!important;translate:none!important;-webkit-mask-image:none;mask-image:none;opacity:0;animation:flow-still 0s linear 3s forwards}
 html[data-flow=phone] #top#top#top #hero-visual .snapshot-hero img{display:block;width:100%!important;height:100%!important;object-fit:cover!important;object-position:50% 50%!important}
 html[data-flow=phone] #top#top#top #hero-visual :is(.arrival-poster,.opening-film,.scene-fallback){display:none!important}
-html[data-flow=phone] #top#top#top #hero-visual:is([data-film=still],[data-film=done]) .snapshot-hero{opacity:1;animation:none}
+html[data-flow=phone] #top#top#top #hero-visual:is([data-film=still],[data-film=done],[data-film=tap]) .snapshot-hero{opacity:1;animation:none}
 html[data-flow=phone] #top#top#top #hero-visual[data-film=playing] .snapshot-hero{opacity:0;animation:none}
 html[data-flow=phone] #top#top#top #hero-visual .flow-film{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 html[data-flow=phone] #top#top#top #hero-visual:is([data-film=playing],[data-film=done]) .flow-film{opacity:1}

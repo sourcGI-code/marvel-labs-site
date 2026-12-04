@@ -82,7 +82,11 @@ export function createStage() {
     const inset = scene.index === 0 ? 0 : viewport * (HANDOFF_VIEWPORTS/2);
     return clamp((scrollY - scene.start - inset) / (scene.length - inset - viewport * (HANDOFF_VIEWPORTS/2)));
   }
-  function navigate(hash, focus = false) {
+  // Home (12-03): a click on Home, and coming back to this page from another page of the site, lands on the end of
+  // the intro, with the headline and the reserve button, without playing the intro again. A first visit and a reload
+  // still play it.
+  const INTRO_END = .25, introSeenKey = 'marvel-intro-seen';
+  function navigate(hash, focus = false, introSeen = false) {
     cancelTransition();
     let target; try { target = document.getElementById(decodeURIComponent(hash.slice(1))); } catch { return false; }
     const scene = target && find(target); if (!scene) return false;
@@ -90,7 +94,9 @@ export function createStage() {
     document.dispatchEvent(new CustomEvent('stage:navigate', { detail: { hash } }));
     const form = target.matches('form');
     const requested=Number(target.dataset.stageProgress),inset=scene.index===0?0:viewport*(HANDOFF_VIEWPORTS/2);
-    const position = target.hasAttribute('data-stage-progress')&&Number.isFinite(requested)
+    const position = introSeen && scene.index === 0 && target.id === 'top'
+      ?scene.start+INTRO_END*(scene.length-viewport*(HANDOFF_VIEWPORTS/2))
+      :target.hasAttribute('data-stage-progress')&&Number.isFinite(requested)
       ?scene.start+inset+clamp(requested)*(scene.length-inset-viewport*(HANDOFF_VIEWPORTS/2))
       :scene.start + (scene.index ? viewport * (HANDOFF_VIEWPORTS/2) : 0) + (form && innerWidth <= 760 ? scene.length * .58 : 0);
     scrollTo({ top: position, behavior: 'instant' }); update();
@@ -104,12 +110,12 @@ export function createStage() {
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#"]');
     if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (navigate(link.hash, true)) {
+    if (navigate(link.hash, true, true)) {
       event.preventDefault();
       if (location.hash !== link.hash) history.pushState(null, '', link.hash);
     }
   });
-  addEventListener('hashchange', () => navigate(location.hash));
+  addEventListener('hashchange', () => navigate(location.hash, false, true));
   addEventListener('resize', () => {
     // Screen rotation and browser zoom change every scroll spacer's height.
     // Keep the current scene and playhead instead of interpreting the old
@@ -140,6 +146,8 @@ export function createStage() {
     if (scene && Number.isFinite(saved.progress)) {
       const inset = scene.index === 0 ? 0 : viewport * HANDOFF_VIEWPORTS / 2;
       scrollTo({top:scene.start + inset + clamp(saved.progress) * (scene.length - inset - viewport * HANDOFF_VIEWPORTS / 2),behavior:'instant'});
+    } else if (navigation !== 'reload' && (!location.hash || location.hash === '#top') && (() => { try { return sessionStorage.getItem(introSeenKey) === '1'; } catch { return false; } })()) {
+      navigate('#top', false, true);
     } else if (!location.hash || !navigate(location.hash)) {
       scrollTo({top:0,behavior:'instant'});
     }
@@ -148,7 +156,7 @@ export function createStage() {
       if (!active) return;
       const state = history.state && typeof history.state === 'object' ? history.state : {};
       const position = {id:active.element.id || 'footer',progress:liveProgress(active.element),hash:location.hash};
-      try { sessionStorage.setItem(storageKey,JSON.stringify(position)); } catch {}
+      try { sessionStorage.setItem(storageKey,JSON.stringify(position)); sessionStorage.setItem(introSeenKey,'1'); } catch {}
       history.replaceState({...state,marvelStage:position},'');
     });
   } else {

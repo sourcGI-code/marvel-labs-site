@@ -5,7 +5,7 @@ installDeferredSectionImages();
 // Keep the interactive entry points out of that mode: no hidden scenes,
 // huge scroll spacers, video autoplay or blank embedded-app loading state.
 if (!document.documentElement.hasAttribute('data-snapshot')) {
-  import('./atlas-hqworld4.js?v=autoplay-20261203a').then(() => {
+  import('./atlas-hqworld4.js?v=stepline-20261203a').then(() => {
     // The initial scene and its scroll position are set before revealing content.
     requestAnimationFrame(() => { delete document.documentElement.dataset.siteLoading; });
   }).catch(error => {
@@ -29,7 +29,7 @@ if (!document.documentElement.hasAttribute('data-snapshot')) {
   // Phone page: the same ordinary document, with the films in place and the app demo and assistant working.
   const phonePage = document.documentElement.dataset.flow === 'phone';
   if (phonePage) {
-    import('./phone-flow.js?v=flow-20261203a').catch(error => console.warn('Showing the films as stills.', error));
+    import('./phone-flow.js?v=flow-20261203b').catch(error => console.warn('Showing the films as stills.', error));
     import('./crew-app-interactive.js?v=phone-playback-20261109').catch(console.warn);
     import('./crew-page-chat.js?v=analytics-20261119').catch(console.warn);
     import('./editor-runtime.js?v=workday-hd-20261122').catch(console.warn);

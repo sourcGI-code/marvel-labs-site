@@ -41,22 +41,34 @@ function opening(sources) {
   const end = entry.duration || entry.rewind?.start || Infinity;   // the file carries a reversed copy after this point
   const video = inlineFilm(address(entry, entry.videoFile));
   video.preload = 'auto'; video.setAttribute('aria-hidden', 'true'); video.tabIndex = -1;
-  let settled = false;
+  let over = false;   // rested, failed or left the screen: nothing more happens here
   // The browser would go on loading the whole file (it is twice as long as what is shown) while the visitor is
   // already further down the page. Once the film has played, is given up or has left the screen, its download is let
   // go, so the next film has the whole line.
   const release = () => { video.removeAttribute('src'); video.load(); };
-  const giveUp = () => { if (settled) return; settled = true; video.pause(); host.dataset.film = 'still'; release(); };
-  const deadline = setTimeout(giveUp, 3000);
+  const button = document.createElement('button');
+  button.type = 'button'; button.className = 'flow-play'; button.setAttribute('aria-label', 'Play the film');
+  button.innerHTML = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>';
+  const giveUp = () => { if (over) return; over = true; clearTimeout(patience); video.pause(); host.dataset.film = 'still'; button.remove(); release(); };
+  // A slow line: the still shows after three seconds (the style sheet does that by itself) and the film takes its
+  // place as soon as it can play. Only a film that has still not started after twenty seconds is let go.
+  const patience = setTimeout(giveUp, 20000);
   video.addEventListener('playing', () => {
-    if (settled) return;
-    settled = true; clearTimeout(deadline); host.dataset.film = 'playing';
+    if (over) return;
+    clearTimeout(patience); button.remove(); host.dataset.film = 'playing';
   });
-  video.addEventListener('error', () => { clearTimeout(deadline); giveUp(); });
+  video.addEventListener('error', giveUp);
+  // A phone that will not start a film by itself (Low Power Mode, data saver) shows the still with a play button.
+  const start = () => video.play().catch(error => {
+    if (over || error?.name === 'AbortError') return;
+    if (error?.name !== 'NotAllowedError') { giveUp(); return; }
+    clearTimeout(patience); host.dataset.film = 'tap'; host.append(button);
+  });
+  button.addEventListener('click', () => { button.remove(); start(); });
   // The film rests on its last picture: a drawing of that picture takes the film's place.
   function rest() {
     if (host.dataset.film !== 'playing') return;
-    video.pause(); host.dataset.film = 'done';
+    over = true; video.pause(); host.dataset.film = 'done';
     try {
       if (!video.videoWidth) throw new Error('no picture');
       const picture = document.createElement('canvas');
@@ -71,12 +83,12 @@ function opening(sources) {
   new IntersectionObserver(([seen], watch) => {
     const film = host.dataset.film;
     if (film === 'done' || film === 'still') { watch.disconnect(); return; }
-    if (seen.isIntersecting) return;
-    watch.disconnect(); clearTimeout(deadline);
-    if (film === 'playing') { video.pause(); host.dataset.film = 'still'; release(); } else giveUp();
+    if (seen.isIntersecting || !seen.boundingClientRect.height) return;   // no height: the page is not laid out yet
+    watch.disconnect();
+    if (film === 'playing') { over = true; video.pause(); host.dataset.film = 'still'; release(); } else giveUp();
   }).observe(host);
   host.append(video);
-  video.play().catch(() => { clearTimeout(deadline); giveUp(); });
+  start();
 }
 
 // 2. See it work. The film plays while it is on screen and pauses when it leaves; the chapter row jumps to a chapter;

@@ -1,6 +1,6 @@
 // Captions of the See-it-work film against film time, for the phone page (phone-flow.js).
 // GENERATED from the staged page by make-captions.py (site tools); do not edit by hand.
-export const filmRevision="field-jobfirst-20261203-clear-210658";
+export const filmRevision="field-jobfirst-20261204-clear-103032";
 export const captions=[{"t":0,"chapter":0,"count":"01 / 07","kicker":"UNLOAD · REAR EQUIPMENT BAY","title":"Your mowers<br><em>ride in the back.</em>","copy":"Drop the ramp and roll out. Your zero-turn and trimmers ride in the rear bay like any landscape trailer. The factory stays sealed up front.","status":"ARRIVING AT THE JOB","still":0},
  {"t":4.067,"chapter":0,"count":"01 / 07","kicker":"UNLOAD · REAR EQUIPMENT BAY","title":"Your mowers<br><em>ride in the back.</em>","copy":"Drop the ramp and roll out. Your zero-turn and trimmers ride in the rear bay like any landscape trailer. The factory stays sealed up front.","status":"UNLOAD YOUR EQUIPMENT","still":1},
  {"t":10.3,"chapter":1,"count":"02 / 07","kicker":"CAMERAS MEASURE THE YARD","title":"Cameras measure.<br><em>You set the price.</em>","copy":"The trailer’s cameras measure the lawn, edging, hedges, beds and tree rings, so every estimate starts from real numbers, not a guess.","status":"MEASURE & QUOTE THE YARD","still":2},

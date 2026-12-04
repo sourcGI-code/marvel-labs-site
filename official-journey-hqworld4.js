@@ -4,6 +4,8 @@ const workflowStops=[0,.16,.34,.46,.58,1380/1919];
 import {createVisionOverlay,createScanOverlay} from './vision-overlay.js?v=desk-20261202b';
 import {createScrollMotion} from './scroll-motion.js';
 import {setAnimatedTitle,revealTitle,revealDetails} from './editorial-motion.js?v=stable-slides-v1';
+import {sceneFilmSource} from './film-sources-hqworld4.js?v=workday-hd-20261122';
+import {captions as stepCaptions,filmRevision as stepRevision} from './phone-flow-captions.js?v=flow-20261202b';
 const clamp=v=>Math.max(0,Math.min(1,v));
 export async function createOfficialJourney(canvas,{readProgress,paused}){
  let scene;
@@ -20,6 +22,31 @@ export async function createOfficialJourney(canvas,{readProgress,paused}){
  const vision=createVisionOverlay(pin);const scan=createScanOverlay(pin);const routeQuotes=createRouteQuotes(pin);
  const quoteScope=document.createElement('dl');quoteScope.id='workflow-scope';quoteScope.setAttribute('aria-label','Illustrative measured job scope');$('workflow-demo').insertBefore(quoteScope,$('workflow-demo').lastElementChild);
  let p=0,active=false,frame=0,lastCaption=-1,lastScope='',lastNote='',lastP=0;
+ // The line under the step row follows the steps: every step is as wide as its button, whatever its length in the film
+ // (12-03: by film time the line sat under an earlier step than the one lit). The step times come from the caption
+ // file made for this cut; with another cut installed the line runs by film time as before.
+ const stepLine=(()=>{
+  const film=sceneFilmSource('field',innerWidth<=760?'mobile':'desktop'),total=film?.timelineFrames/(film?.motionFps||30);
+  const row=[...pin.querySelectorAll('.tour-chapters li')],bar=pin.querySelector('.tour-progress');
+  if(!bar||!row.length||!(total>0)||film.revision!==stepRevision)return null;
+  const starts=row.map((_,chapter)=>stepCaptions.find(c=>c.chapter===chapter)?.t);
+  if(starts.some((t,k)=>t===undefined||(k&&t<=starts[k-1])))return null;
+  let cells=null;
+  const measure=()=>{
+   const b=bar.getBoundingClientRect(),boxes=row.map(li=>li.getBoundingClientRect());
+   // one row of buttons along the line: use their edges; otherwise equal parts
+   cells=b.width>0&&boxes.every(r=>r.width>0&&Math.abs(r.top-boxes[0].top)<2)?boxes.map(r=>[(r.left-b.left)/b.width,(r.right-b.left)/b.width]):null;
+  };
+  addEventListener('resize',()=>{cells=null;});
+  return progress=>{
+   const time=progress*total;let k=0;while(k+1<starts.length&&starts[k+1]<=time+1e-3)k++;
+   const part=clamp((time-starts[k])/((starts[k+1]??total)-starts[k]));
+   if(!cells)measure();
+   const [from,to]=cells?cells[k]:[k/starts.length,(k+1)/starts.length];
+   pin.style.setProperty('--step-progress',clamp(k===starts.length-1&&part>=1?1:from+(to-from)*part).toFixed(4));
+   return k+Math.min(part,.999);   // step and how far through it
+  };
+ })();
  const reduceMotion=matchMedia('(prefers-reduced-motion:reduce)');
  const motion=createScrollMotion(readProgress());
  let playbackTarget=null;
@@ -54,7 +81,10 @@ export async function createOfficialJourney(canvas,{readProgress,paused}){
   ['hold',possibilities]
  ]);
  function draw(time){frame=0;if(!active)return;const next=readProgress();if(playbackTarget&&Math.abs(next-playbackTarget.read)<1e-8)p=motion.snap(playbackTarget.value);else{playbackTarget=null;p=motion.step(next,time,paused||reduceMotion.matches);}
-  const state=scene?.draw(p,paused),workflowP=state?.workflowP??p*(1380/1919);
+  const state=scene?.draw(p,paused),stepNow=stepLine?.(p);let workflowP=state?.workflowP??p*(1380/1919);
+  // At the cut from Mow to Grass in the timeline's position is interpolated back towards its start for a few pictures:
+  // the step and caption stay on Mow there instead of flashing through Quote and GPS.
+  if(state?.segment==='field'&&stepNow>=4&&workflowP<workflowStops[4])workflowP=stepNow<4.5?workflowStops[4]:workflowStops[5]-1e-6;
   const i=Math.min(4,workflowStops.findLastIndex(s=>workflowP>=s)),local=clamp((workflowP-workflowStops[i])/(workflowStops[i+1]-workflowStops[i]));
   const operator=state?.operator,operatorActive=!!operator?.active,operatorCopy=operatorActive&&operatorCaptions[operator.stage];
   const delivery=state?.segment==='delivery'?(state.delivery||{shot:'A'}):null,deliveryCopy=delivery&&deliveryCaptions[delivery.shot];

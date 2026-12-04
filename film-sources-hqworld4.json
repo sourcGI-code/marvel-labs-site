@@ -46,7 +46,7 @@
   },
   "field": {
     "base": "assets/scene-recovery-v2/field",
-    "revision": "field-jobfirst-20261203-clear-210658",
+    "revision": "field-jobfirst-20261204-clear-103032",
     "neighborhood": true,
     "operator": true,
     "timelineFrames": 1621,
@@ -170,7 +170,7 @@
       "width": 1920,
       "height": 1080,
       "framerate": 30,
-      "bitrate": 3592229,
+      "bitrate": 3592717,
       "codec": "avc1.640032"
     },
     "footage": "ai-generated",
@@ -235,7 +235,7 @@
   },
   "fieldMobile": {
     "base": "assets/scene-recovery-v2/field",
-    "revision": "field-jobfirst-20261203-clear-210658",
+    "revision": "field-jobfirst-20261204-clear-103032",
     "neighborhood": true,
     "operator": true,
     "timelineFrames": 1621,
@@ -357,7 +357,7 @@
       "width": 1280,
       "height": 720,
       "framerate": 30,
-      "bitrate": 2175036,
+      "bitrate": 2174893,
       "codec": "avc1.64001F"
     },
     "liteVideoFile": "mobile-lite.mp4",
