@@ -76,3 +76,5 @@ body[data-stable-titles="true"] #app .crew-copy{align-self:start;max-height:calc
  #app.crew-app{overflow-y:auto;grid-template-rows:minmax(440px,1fr)}
 }
 @media(prefers-reduced-motion:reduce){#app .crew-phone-entrance{visibility:hidden}#app .crew-phone-still{visibility:visible}#app .crew-beats button{transition:none}#app .crew-phone-replay{display:none}}
+/* 12-04: the handset film has its own, slightly darker background; lighten against the page colour so no square shows */
+#app .crew-phone{background:var(--bg,#0a0e10);isolation:isolate}#app .crew-phone-entrance,#app .crew-phone-still{mix-blend-mode:lighten}

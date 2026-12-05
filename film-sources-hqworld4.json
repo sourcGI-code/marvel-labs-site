@@ -46,17 +46,17 @@
   },
   "field": {
     "base": "assets/scene-recovery-v2/field",
-    "revision": "field-jobfirst-20261204-clear-103032",
+    "revision": "field-jobfirst-20261204-clear-170442",
     "neighborhood": true,
     "operator": true,
-    "timelineFrames": 1621,
-    "operatorStartFrame": 569,
+    "timelineFrames": 1690,
+    "operatorStartFrame": 636,
     "howItWorks": {
       "fieldLeadFrames": 0,
-      "deliveryStartFrame": 769,
-      "deliveryFrames": 852,
+      "deliveryStartFrame": 836,
+      "deliveryFrames": 854,
       "order": "job-first",
-      "trim": "tune-121708",
+      "trim": "tune-161933",
       "timeMap": [
         [
           0,
@@ -87,76 +87,76 @@
           361
         ],
         [
-          1165,
-          383
+          1172,
+          450
         ],
         [
           1322,
-          384
+          451
         ],
         [
           1404,
-          466
+          533
         ],
         [
           1570,
-          467
+          534
         ],
         [
           1671,
-          568
+          635
         ],
         [
           1672,
-          569
+          636
         ],
         [
           1970,
-          768
+          835
         ],
         [
           1972,
-          769
+          836
         ],
         [
           2073,
-          870
+          937
         ],
         [
           2182,
-          871
+          938
         ],
         [
           2295,
-          984
+          1051
         ],
         [
           2296,
-          985
+          1052
         ],
         [
           2475,
-          1164
+          1231
         ],
         [
           2476,
-          1165
+          1232
         ],
         [
           2805,
-          1494
+          1561
         ],
         [
           2806,
-          1495
+          1562
         ],
         [
           2931,
-          1620
+          1689
         ],
         [
           2961,
-          1620
+          1689
         ]
       ]
     },
@@ -170,7 +170,7 @@
       "width": 1920,
       "height": 1080,
       "framerate": 30,
-      "bitrate": 3592717,
+      "bitrate": 3593116,
       "codec": "avc1.640032"
     },
     "footage": "ai-generated",
@@ -235,17 +235,17 @@
   },
   "fieldMobile": {
     "base": "assets/scene-recovery-v2/field",
-    "revision": "field-jobfirst-20261204-clear-103032",
+    "revision": "field-jobfirst-20261204-clear-170442",
     "neighborhood": true,
     "operator": true,
-    "timelineFrames": 1621,
-    "operatorStartFrame": 569,
+    "timelineFrames": 1690,
+    "operatorStartFrame": 636,
     "howItWorks": {
       "fieldLeadFrames": 0,
-      "deliveryStartFrame": 769,
-      "deliveryFrames": 852,
+      "deliveryStartFrame": 836,
+      "deliveryFrames": 854,
       "order": "job-first",
-      "trim": "tune-121708",
+      "trim": "tune-161933",
       "timeMap": [
         [
           0,
@@ -276,76 +276,76 @@
           361
         ],
         [
-          1165,
-          383
+          1172,
+          450
         ],
         [
           1322,
-          384
+          451
         ],
         [
           1404,
-          466
+          533
         ],
         [
           1570,
-          467
+          534
         ],
         [
           1671,
-          568
+          635
         ],
         [
           1672,
-          569
+          636
         ],
         [
           1970,
-          768
+          835
         ],
         [
           1972,
-          769
+          836
         ],
         [
           2073,
-          870
+          937
         ],
         [
           2182,
-          871
+          938
         ],
         [
           2295,
-          984
+          1051
         ],
         [
           2296,
-          985
+          1052
         ],
         [
           2475,
-          1164
+          1231
         ],
         [
           2476,
-          1165
+          1232
         ],
         [
           2805,
-          1494
+          1561
         ],
         [
           2806,
-          1495
+          1562
         ],
         [
           2931,
-          1620
+          1689
         ],
         [
           2961,
-          1620
+          1689
         ]
       ]
     },
@@ -357,7 +357,7 @@
       "width": 1280,
       "height": 720,
       "framerate": 30,
-      "bitrate": 2174893,
+      "bitrate": 2176477,
       "codec": "avc1.64001F"
     },
     "liteVideoFile": "mobile-lite.mp4",
