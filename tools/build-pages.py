@@ -36,7 +36,8 @@ pending = ['analytics-privacy.html', 'index.html', '404.html', 'crew-chat.html',
            'faq.html', 'overview.html',   # removed 2026-11-18; kept as redirects to the homepage
            'trailer-16.html', 'trailer-20.html',   # 2026-11-20: redirects to reserve.html?size=
            'trailer-colours.html',                 # 2026-12-02: redirect to reserve.html (jet black is the one finish offered)
-           'credits.html']                # its link left the contact page 2026-11-18; one model is CC BY 4.0, so the page stays published
+           'credits.html',                # its link left the contact page 2026-11-18; one model is CC BY 4.0, so the page stays published
+           'google5e57fb9e047554e9.html'] # 2026-12-07: Google Search Console ownership file. The owner said never remove it.
 pending += [urlsplit(node.text).path.lstrip('/') or 'index.html' for node in ET.fromstring(read('sitemap.xml')).iter() if node.tag.endswith('loc')]
 while pending:
     name = pending.pop()
