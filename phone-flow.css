@@ -98,3 +98,8 @@ html[data-flow=phone] #app#app#app[data-phone-state] :is(.crew-phone-entrance,.c
 html[data-flow=phone] #app#app#app .crew-phone-screen{pointer-events:none}
 /* sideways swipes on the See it work film change step (phone-flow.js); up and down scroll the page */
 html[data-flow=phone] #tour-visual{touch-action:pan-y}
+
+/* 12-08 owner: "we need visual breaks from each page on the mobile version". Each page's content now ends with
+   open space, a line and a short accent bar before the footer, so the page reads as finished. */
+html[data-flow=phone] .site-footer{position:relative;margin-top:64px;padding-top:48px;border-top:1px solid rgba(255,255,255,.16)}
+html[data-flow=phone] .site-footer::before{content:"";position:absolute;left:0;top:-2px;width:72px;height:3px;background:var(--accent,#4dd8e8)}
