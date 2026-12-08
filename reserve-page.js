@@ -1,4 +1,4 @@
-import {installReservationPayments} from './reserve-payments.js?v=analytics-20261119';
+import {installReservationPayments} from './reserve-payments.js?v=notax-20261208a';
 const sec = document.querySelector('section.rv');
 if (sec) start(sec);
 

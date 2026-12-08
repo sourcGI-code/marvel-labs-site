@@ -11,7 +11,8 @@ const ASPECT = 2752 / 1536;
 const SPIN = {steps: 72, aspect: 3 / 2, small: 1200, large: 2400};   // spin/SIZE/WIDTH/f000..f071.webp, 5 degrees apart
 // Where the trailer sits inside each picture: [left, top, right, bottom] as fractions of the picture.
 const VIEWS = [
-  {key: 'front', label: 'Front', box: {'20': [.21, .11, .99, .81], '16': [.21, .11, .99, .79]}},
+  // scale: the 16 ft picture is drawn smaller than the 20 ft one (12-08: the two looked the same size); its nose and wheels keep their place
+  {key: 'front', label: 'Front', box: {'20': [.21, .11, .99, .81], '16': [.21, .11, .99, .79]}, scale: {'16': .82}},
   {key: 'side', label: 'Side', box: {'20': [.07, .19, .95, .77]}},
   {key: 'rear', label: 'Rear', box: {'20': [.25, .12, .90, .76], '16': [.24, .06, .90, .78]}},
   {key: 'driver', label: 'Driver side', box: {'20': [.14, .16, .81, .78]}},
@@ -93,8 +94,8 @@ function start() {
       const v = VIEWS.find(item => item.key === pic.dataset.view), box = v?.box[pic.dataset.size]; if (!box) continue;
       const aspect = v.spin ? SPIN.aspect : ASPECT, bw = box[2] - box[0], bh = box[3] - box[1];
       const room = v.spin ? free.h - 44 : free.h;                         // the turning trailer stays clear of its bar too
-      const w = Math.min(free.w / bw, room / bh * aspect), h = w / aspect;
-      const x = free.x + (free.w - bw * w) / 2 - box[0] * w, y = free.y + (room - bh * h) / 2 - box[1] * h;
+      const full = Math.min(free.w / bw, room / bh * aspect), k = v.scale?.[pic.dataset.size] || 1, w = full * k, h = w / aspect;
+      const x = free.x + (free.w - bw * full) / 2 - box[0] * full + box[2] * (full - w), y = free.y + (room - bh * full / aspect) / 2 - box[1] * full / aspect + box[3] * (full - w) / aspect;
       pic.style.width = `${w.toFixed(1)}px`; pic.style.height = `${h.toFixed(1)}px`; pic.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
       if (pic.tagName === 'IMG') pic.sizes = `${Math.ceil(w)}px`;
     }

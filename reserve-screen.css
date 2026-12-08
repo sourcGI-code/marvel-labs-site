@@ -251,3 +251,11 @@ body.reserve-screen #reserve .rv-preview figcaption{bottom:100px}
 @media (min-width:861px) and (max-width:1089px){
  body.reserve-screen #reserve .rv-metrics{display:none}
 }
+
+/* 12-08: on a narrow panel "Reserve: $100 deposit" ran past the edge of its size card. It now drops under "20 ft" when
+   the two do not fit on one line, and "20 ft" itself stays on one line. */
+@media (min-width:861px) and (min-aspect-ratio:4/5){
+body.reserve-screen #reserve .rv-card:not(.rv-plan){flex-wrap:wrap;row-gap:2px}
+body.reserve-screen #reserve .rv-card:not(.rv-plan) b{white-space:nowrap}
+body.reserve-screen #reserve .rv-card:not(.rv-plan) .rv-price{white-space:normal;text-align:left;min-width:0}
+}
