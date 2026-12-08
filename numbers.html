@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en" data-palette="charcoal">
+<head>
+<meta charset="utf-8">
+<style>html[data-site-loading] :is(main,body>.site-footer){opacity:0!important;pointer-events:none!important}html[data-site-loading]{background:#0a0e10}</style>
+<script>
+// Phones and upright tablets get the page in ordinary document flow: it scrolls like any page and the films play in
+// place (phone-flow.js). ?stage keeps the staged presentation there; ?flow shows the phone page on any screen.
+(function(){const q=new URLSearchParams(location.search),r=document.documentElement,s=Math.min(screen.width,screen.height);
+ if(q.has('stage')||q.has('edit'))return;
+ const touch=matchMedia('(pointer:coarse)').matches;   // a laptop screen can be 720 high: only touch screens count by size
+ const phone=matchMedia('(max-width:760px)').matches||(touch&&(s<=760||(s<=1100&&matchMedia('(orientation:portrait)').matches)));
+ const ON=true;   // phones and upright tablets get the plain scrolling page; ?stage shows the staged page.
+ if(q.has('flow')||(ON&&phone)){r.dataset.snapshot='true';r.dataset.flow='phone';}
+ else if(q.has('snapshot')||navigator.connection?.saveData)r.dataset.snapshot='true';})();
+// Keep the ordinary document layout out of the first paint while the stage starts.
+if(!document.documentElement.dataset.snapshot){
+ document.documentElement.dataset.siteLoading='true';
+ history.scrollRestoration='manual';
+ addEventListener('error',event=>{
+  if(!event.target?.matches?.('script[data-site-entry]'))return;
+  document.documentElement.dataset.snapshot='true';
+  delete document.documentElement.dataset.siteLoading;
+  history.scrollRestoration='auto';
+  document.querySelectorAll('[data-deferred-src]').forEach(img=>img.src=img.dataset.deferredSrc);
+ },true);
+}
+</script>
+
+<script>if(new URLSearchParams(location.search).has("snapshot"))document.documentElement.dataset.snapshot="true";</script><meta name="viewport" content="width=device-width, initial-scale=1"><script>/* Owner 10-25 […]: tablets held upright get the phone layout and portrait films (the side-by-side desktop
+   layout does not fit a portrait tablet). Desktop browsers ignore the viewport tag, so only real tablets switch; turning
+   the tablet sideways goes back to the desktop layout. */(function(){var m=document.querySelector('meta[name="viewport"]');if(!m)return;var dflt=m.getAttribute('content');function set(){var s=Math.min(screen.width,screen.height),up=window.matchMedia&&matchMedia('(orientation: portrait)').matches;var want=s>=761&&s<=1100&&up?'width=760':dflt;if(m.getAttribute('content')!==want)m.setAttribute('content',want);}set();addEventListener('orientationchange',function(){setTimeout(set,60);});addEventListener('resize',set);})();</script><meta name="theme-color" content="#0a0c0d">
+
+
+
+<link rel="alternate" type="text/plain" href="llms.txt" title="Marvel Labs website information">
+
+
+
+
+
+
+
+
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="icon" href="favicon.ico" sizes="any"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="preload" href="assets/lato-latin-regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="assets/lato-latin-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site-main.css?v=blend-20261204a"><link rel="stylesheet" href="launch-intro-live.css?v=beats3-20261202a">
+<link rel="modulepreload" href="platform-hqworld4.js?v=homestill-20261208a">
+<link rel="modulepreload" href="atlas-hqworld4.js?v=homestill-20261208a">
+<link rel="modulepreload" href="original-display-framework-hqworld4.js?v=workday-hd-20261122">
+<link rel="modulepreload" href="atlas-stage.js?v=opening-hq-20261116">
+<script>try{const p=new URLSearchParams(location.search).get('palette');if(['charcoal','ivory','burgundy','midnight'].includes(p))document.documentElement.dataset.palette=p;}catch{}</script>
+<script type="module" data-site-entry src="website-entry.js?v=homestill-20261208a"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<title>The numbers: an example day — Marvel Labs</title>
+<meta name="description" content="An example day with the Marvel Labs microfactory trailer: 20 sinks at $15 your share. Illustration only; production and earnings are not guaranteed.">
+<link rel="canonical" href="https://marvellabs.shop/numbers.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Marvel Labs"><meta property="og:url" content="https://marvellabs.shop/numbers.html">
+<meta property="og:title" content="The numbers: an example day — Marvel Labs"><meta property="og:description" content="An example day with the Marvel Labs microfactory trailer: 20 sinks at $15 your share. Illustration only; production and earnings are not guaranteed."><meta property="og:image" content="https://marvellabs.shop/assets/trailer-photo-v1/marvel-labs-trailer-share.jpg"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="627"><meta property="og:image:alt" content="Marvel Labs Autonomous Microfactory trailer hitched to a pickup on a driveway">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The numbers: an example day — Marvel Labs"><meta name="twitter:description" content="An example day with the Marvel Labs microfactory trailer: 20 sinks at $15 your share. Illustration only; production and earnings are not guaranteed."><meta name="twitter:image" content="https://marvellabs.shop/assets/trailer-photo-v1/marvel-labs-trailer-share.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://marvellabs.com/#organization", "name": "Marvel Labs", "legalName": "Marvel Labs Inc.", "url": "https://marvellabs.com/", "logo": "https://marvellabs.shop/assets/marvel-labs-wordmark.png", "description": "Marvel Labs develops autonomous microfactories, combining manufacturing equipment, software and production processes.", "sameAs": ["https://www.linkedin.com/company/marvellabs/"], "contactPoint": {"@type": "ContactPoint", "contactType": "Trailer reservations and support", "email": "hello@marvellabs.com", "url": "https://marvellabs.shop/about.html"}, "founder": {"@type": "Person", "name": "Jake Miller"}, "address": {"@type": "PostalAddress", "addressLocality": "South San Francisco", "addressRegion": "CA", "addressCountry": "US"}}, {"@type": "WebPage", "@id": "https://marvellabs.shop/numbers.html#page", "url": "https://marvellabs.shop/numbers.html", "name": "The numbers: an example day", "description": "An example day with the Marvel Labs microfactory trailer: 20 sinks at $15 your share. Illustration only; production and earnings are not guaranteed.", "publisher": {"@id": "https://marvellabs.com/#organization"}, "isPartOf": {"@id": "https://marvellabs.shop/#website"}, "about": {"@id": "https://marvellabs.com/#organization"}}, {"@type": "WebSite", "@id": "https://marvellabs.shop/#website", "name": "Marvel Labs", "url": "https://marvellabs.shop/", "publisher": {"@id": "https://marvellabs.com/#organization"}, "inLanguage": "en", "alternateName": ["Marvel Labs — Autonomous Microfactory Trailers", "marvellabs.shop"]}]}</script><script type="module" src="campaign-links.js?v=launch-20261108"></script>
+<script defer src="marketing-config.js?v=analytics-20261119"></script><script type="module" src="linkedin-insight.js?v=1"></script><script type="module" src="site-analytics.js?v=analytics-20261119"></script><link rel="stylesheet" href="rig-portrait.css?v=studio-v3-20261128-type1">
+<link rel="stylesheet" href="phone-flow.css?v=flow-20261203b">
+<script defer src="reserve-beat.js?v=beat-20261203b"></script><style>.masthead .desktop-nav a[aria-current=page],#mobile-menu a[aria-current=page]{color:var(--ink)}</style></head>
+<body data-page="story" data-trailer-model="realism-v2" data-stable-titles="true" data-section-transitions="slide" data-scroll-behavior="continuous-after-third" data-fast-section-skip="true" data-page-flow-preview="old-sections" class="offer-v2" data-variant="explore" data-experience="official" data-display-framework="original" data-scene-source="accepted-films" data-scroll-only="true">
+<header class="masthead">
+ <a class="brand" href="./" aria-label="Marvel Labs home"><span class="brand-wordmark" aria-hidden="true"></span></a>
+ <nav class="desktop-nav" aria-label="Main"><a href="./">Home</a><a href="specs-pricing.html">Specs &amp; pricing</a><a href="numbers.html" aria-current="page">The numbers</a><a href="see-it-work.html">See it work</a><a href="app.html">App</a><a href="reserve.html">Reserve now</a></nav>
+
+ <button class="menu-button" aria-expanded="false" aria-controls="mobile-menu">Menu <span>+</span></button>
+ <p class="ces-banner"><span>Meet us at CES 2027</span> · Booth 14927, LVCC North Hall · Las Vegas, Jan 6–9</p>
+</header>
+<nav id="mobile-menu" aria-label="Mobile navigation" hidden><a href="./">Home ↗</a><a href="specs-pricing.html">Specs &amp; pricing ↗</a><a href="numbers.html" aria-current="page">The numbers ↗</a><a href="see-it-work.html">See it work ↗</a><a href="app.html">App ↗</a><a href="reserve.html">Reserve your trailer ↗</a></nav>
+<main>
+<section id="story" class="trailer-overview section-pad" data-scroll-length="75" aria-labelledby="story-title">
+ <div class="offer-section-top"><p class="eyebrow">01 / THE NUMBERS</p><span class="mono">EXAMPLE ONLY · 20 SINKS × $15</span></div>
+ <div class="daily-pitch"><div><h2 id="story-title">Mow like always.<br><em>Share the profit on what it makes.</em></h2><p class="offer-lead">Bag clippings like you already do and tip them into the hopper. While you mow, the factory makes and boxes the sinks. You drop them at The UPS Store on your route.</p><div class="offer-actions story-actions"><a class="offer-button" href="reserve.html">Reserve now <span>↗</span></a><a class="offer-text-link" href="see-it-work.html" style="align-self:center;justify-self:start;display:inline-flex;align-items:center">See how it works ↗</a></div></div><div><div class="daily-numbers"><div class="daily-number"><strong>20</strong><span>products made and sold in an example day</span></div><div class="daily-number"><strong>$300</strong><span>your share for that day</span></div></div><p class="daily-equation">20 sinks × $15 your share = <strong>$300 / day</strong></p><p class="daily-assumptions">Illustration only: all 20 products sell at $15. It is not a projection for either plan. Earnings depend on your trailer’s output, sales, costs and the agreed profit calculation, and are not guaranteed.</p><div class="offer-actions"><a class="offer-button" href="reserve.html?size=16" data-analytics-event="price_16_click">See 16 ft pricing <span>↗</span></a><a class="offer-button" href="reserve.html?size=20" data-analytics-event="price_20_click">See 20 ft pricing <span>↗</span></a></div></div></div>
+</section>
+</main>
+<footer class="site-footer"><a href="./" class="footer-wordmark">MARVEL LABS<span>↗</span></a><div class="footer-meta"><span>© 2026 MARVEL LABS INC.</span><span>MARVEL LABS’ TRAILER PRODUCT & RESERVATION SITE</span><a href="contact.html">Contact</a><a href="privacy.html">Privacy</a></div></footer>
+
+<noscript><style>.snapshot-hero{display:block!important}.arrival-poster,#hero-visual>.scene-fallback{display:none!important}</style><p class="noscript-note">The photos and contact links are available without JavaScript. Enable JavaScript for the trailer walkthrough and interactive navigation.</p></noscript>
+
+
+</body>
+</html>

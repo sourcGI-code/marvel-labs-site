@@ -1,9 +1,9 @@
 import {createFleetLabelMotion} from './fleet-label-motion.js?v=2-nodip';
 import {DELIVERY_END,cargoProgress} from './intro-timing.js?v=1';
 import {createRecordedScene} from './recorded-scene-hqworld4.js?v=frozenfix-20261124';
-import {createOpeningFilm,filmPose,filmDuration} from './opening-film-hqworld4.js?v=frozenfix-20261124';
+import {createOpeningFilm,filmPose,filmDuration} from './opening-film-hqworld4.js?v=homestill-20261208a';
 import {loadFilmSources} from './film-sources-hqworld4.js?v=workday-hd-20261122';
-import {createArrivalReveal} from './arrival-reveal.js?v=center1';
+import {createArrivalReveal} from './arrival-reveal.js?v=homestill-20261208a';
 import {createScrollMotion} from './scroll-motion.js';
 import {setAnimatedTitle,revealDetails} from './editorial-motion.js?v=stable-slides-v1';
 const clamp=v=>Math.max(0,Math.min(1,v));

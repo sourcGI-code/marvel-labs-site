@@ -21,7 +21,7 @@ export function createArrivalReveal({reduced}){
  const host=document.getElementById('hero-visual');
  const editing=new URLSearchParams(location.search).has('edit');
  const overlays=[...document.querySelectorAll('.masthead,#mobile-menu,#platform-story,.hero-base,#capacity-labels,#capacity-summary,#platform-status')];
- let quiet=null,lastScale='',revealed=false,fadeTimer=0,hideTimer=0,passedReveal=false,passedHeadline=false;
+ let quiet=null,lastScale='',revealed=document.documentElement.dataset.introSeen==='1',fadeTimer=0,hideTimer=0,passedReveal=false,passedHeadline=false;
  function fadeOut(){root.classList.add('arrival-hiding');clearTimeout(hideTimer);hideTimer=setTimeout(()=>root.classList.remove('arrival-hiding'),700);}const loadedAt=performance.now();
  function show(value,rewound=false){
   if(value===quiet)return;
