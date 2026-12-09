@@ -4,6 +4,13 @@ export const filmDuration=14;
 // The fast approach/impact is retained; the reveal settles sooner for the handoff.
 export function filmPose(progress){const s=clamp(progress)*10;return s<=1.5?s/1.5*.46:s<=2.9?.46+(s-1.5)/1.4*.14:.6+(s-2.9)/7.1*.4;}
 export function filmFraming(width,height){const aspect=width/height,reference=width<700?9/16:16/9,scale=Math.min(1,reference/aspect);return {scale,offset:(width<700?.10:.035)/scale};}
+function lightIntro(){
+ const query=new URLSearchParams(location.search),line=navigator.connection,pick=query.get('film');
+ if(query.has('intro')||pick==='4k')return false;
+ if(pick==='light'||(screen.width||0)*(devicePixelRatio||1)<1500)return true;
+ // Chrome reports at most 10 Mbit/s; the 4K film needs 12. A local preview server is not the internet.
+ return ['slow-2g','2g','3g'].includes(line?.effectiveType)||(!['localhost','127.0.0.1','[::1]'].includes(location.hostname)&&Number.isFinite(line?.downlink)&&line.downlink<10);
+}
 export function createOpeningFilm(host,{reduced,onChange,enabled=true}){
  const livePreview=document.body.dataset.sceneSource!=='accepted-films'&&new URLSearchParams(location.search).has('live-preview');
  if(livePreview)host.querySelectorAll('.arrival-poster,.scene-fallback').forEach(el=>el.style.display='none');
@@ -75,7 +82,11 @@ export function createOpeningFilm(host,{reduced,onChange,enabled=true}){
   video.dataset.filmQuality=selected.quality||'original';
   // The current manifest includes the approved 60 fps intro. Older ?fps=60
   // preview links must use this same trailer, not the retired preview film.
-  const mediaURL=`${selected.base}/${selected.videoFile||kind+'.mp4'}?v=${revision}`;
+  // 12-07: the 3840 film is 24 MB at 12 Mbit/s and stopped to buffer five times in its first five seconds on a
+  // 9 Mbit/s line. The page draws this film about twice the screen's width, so a screen under 1500 device pixels
+  // shows every pixel of a 2880 copy: those screens and slow lines get the same frames at 2880 and 5 Mbit/s
+  // (manifest `lightVideoFile`, 10 MB). ?film=4k / ?film=light force one.
+  const mediaURL=`${selected.base}/${kind==='desktop'&&selected.lightVideoFile&&lightIntro()?selected.lightVideoFile:selected.videoFile||kind+'.mp4'}?v=${revision}`;
   video.src=mediaURL;video.load();
   return true;
  }

@@ -195,6 +195,7 @@
         "cropY": 224
       },
       "videoFile": "desktop-hq-void.mp4",
+      "lightVideoFile": "desktop-hq-void-2880.mp4",
       "quality": "launch-intro",
       "nativeVideo": {
         "file": "desktop-hq-void.mp4",
